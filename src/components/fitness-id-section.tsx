@@ -33,43 +33,41 @@ export function FitnessIdSection({ copy }: { copy: LocalizedContent }) {
   const stage = pointed ?? played;
 
   return (
-    <section id="fitness-id" className="fid-section bg-void text-white">
-      <div className="site-grid relative z-10">
-        <div className="col-span-12 lg:col-span-8">
-          <RevealTitle className="section-title">{copy.fitnessIdTitle}</RevealTitle>
-        </div>
+    <section id="fitness-id" className="landing-shell landing-section">
+      <div className="section-head">
+        <RevealTitle className="landing-title">{copy.fitnessIdTitle}</RevealTitle>
+        <p className="landing-lead">{copy.fitnessIdCopy}</p>
+      </div>
 
-        <div ref={card} className="col-span-12 mt-16 md:mt-20 lg:col-span-5 lg:mt-24">
+      <div className="fid-layout">
+        {/* The card stands on its own stage, beside the three controls it acts out. */}
+        <div ref={card} className="fid-stage landing-atmosphere">
           <FitnessIdCard copy={copy} stage={stage} />
         </div>
 
-        <div className="col-span-12 mt-14 lg:col-span-6 lg:col-start-7 lg:mt-24">
-          <p className="section-lead text-white/72">{copy.fitnessIdCopy}</p>
-
-          <ul className="fid-controls">
-            {copy.fitnessIdControls.map(([title, description], index) => (
-              <li
-                key={title}
-                className="fid-control"
-                data-active={stage === stages[index + 1]}
-                // Only a mouse that moves previews a stage: touch has no hover to leave, and
-                // the list passing under a still cursor is not the reader pointing at it.
-                onPointerEnter={(event) => {
-                  entered.current = { x: event.clientX, y: event.clientY };
-                }}
-                onPointerMove={(event) => {
-                  if (event.pointerType !== "mouse") return;
-                  const { x, y } = entered.current;
-                  if (event.clientX !== x || event.clientY !== y) setPointed(stages[index + 1]);
-                }}
-                onPointerLeave={() => setPointed(null)}
-              >
-                <h3 className="fid-control-title">{title}</h3>
-                <p className="mt-2 text-sm leading-6 text-white/64">{description}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul className="fid-controls">
+          {copy.fitnessIdControls.map(([title, description], index) => (
+            <li
+              key={title}
+              className="fid-control"
+              data-active={stage === stages[index + 1]}
+              // Only a mouse that moves previews a stage: touch has no hover to leave, and
+              // the list passing under a still cursor is not the reader pointing at it.
+              onPointerEnter={(event) => {
+                entered.current = { x: event.clientX, y: event.clientY };
+              }}
+              onPointerMove={(event) => {
+                if (event.pointerType !== "mouse") return;
+                const { x, y } = entered.current;
+                if (event.clientX !== x || event.clientY !== y) setPointed(stages[index + 1]);
+              }}
+              onPointerLeave={() => setPointed(null)}
+            >
+              <h3 className="fid-control-title">{title}</h3>
+              <p className="fid-control-copy">{description}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

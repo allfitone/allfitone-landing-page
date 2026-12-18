@@ -27,7 +27,7 @@ export function HeroFitness() {
   const filled = scrolled && !reducedMotion;
 
   return (
-    <span className="hero-fitness block" data-filled={filled ? "true" : undefined}>
+    <span className="hero-fitness" data-filled={filled ? "true" : undefined}>
       FITNESS
       <span className="hero-fitness-level" aria-hidden="true">
         <span data-text="FITNESS" />

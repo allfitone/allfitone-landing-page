@@ -32,12 +32,17 @@ export const content = {
     heroLead:
       "Cambias de entrenador, de gimnasio o de app y tu historial se queda atrás. Estamos construyendo Allfit One para que se quede contigo: Allfit Space para quien entrena, Allfit Studio para quien acompaña y gestiona.",
     heroAction: "Únete a la lista de Allfit Space",
+    // The bar above the navbar: the launch offer, beside the way to the waitlist.
+    announcement: "Las primeras 100 personas que confirmen su correo serán Founding Members de Allfit Space.",
 
     appAudience: "Para personas",
-    appDescription: "Entrena por tu cuenta o con un profesional, sin empezar de cero cada vez.",
     studioAudience: "Para profesionales y organizaciones",
+    // The hero's two product columns: who each product is for, and what it does for them.
+    appFor: "Para quien entrena",
+    appDescription: "Entrena por tu cuenta o con un profesional, sin empezar de cero cada vez.",
+    studioFor: "Para entrenadores, estudios y gimnasios",
     studioDescription:
-      "Gestiona personas, entrenamiento, progreso y tu operación desde un solo panel.",
+      "Tus clientes, tus programas y su progreso en un solo panel, con lo que cada persona decide compartirte.",
     spaceLink: "Conoce Allfit Space",
     studioLink: "Conoce Allfit Studio",
     spaceSectionLink: "Más sobre Allfit Space",
@@ -100,13 +105,12 @@ export const content = {
     studioSectionCopy:
       "Studio trabaja sobre el Fitness ID de cada persona: planificas, sigues su progreso y llevas tu operación sin pedirle que empiece de cero.",
     studioWindowAlt:
-      "Allfit Studio, pantalla Cobros: quién paga, en qué plan está cada persona y cuándo es su próximo cobro.",
+      "Allfit Studio, pantalla Inicio: los clientes activos, la adherencia de la última semana y los pendientes del día.",
 
     statusLabel: "Lista de espera",
     statusTitle: "Estamos construyendo Allfit One.",
-    statusTitleLead: "Estamos construyendo",
     statusCopy: "Allfit Space tiene lista de espera. Únete y te avisamos cuando abra.",
-    // The launch offer, stated once; its terms live on the waitlist page on space.allfit.one.
+    // The launch offer as the waitlist section states it; its terms live on the waitlist page on space.allfit.one.
     waitlistOffer: "Las primeras 100 personas que confirmen su correo serán sus Founding Members.",
     tagline: "All the fitness in one place.",
     inceptionMember: "Allfit One es miembro de NVIDIA Inception.",
@@ -137,11 +141,15 @@ export const content = {
     heroLead:
       "You change coach, gym or app, and your history stays behind. We're building Allfit One so it stays with you: Allfit Space for the people who train, Allfit Studio for the people who coach and run the work.",
     heroAction: "Join the Allfit Space waitlist",
+    announcement: "The first 100 people to confirm their email become Founding Members of Allfit Space.",
 
     appAudience: "For people",
-    appDescription: "Train on your own or with a professional, without starting over each time.",
     studioAudience: "For professionals and organizations",
-    studioDescription: "Manage people, training, progress and your operation from one dashboard.",
+    appFor: "For people who train",
+    appDescription: "Train on your own or with a professional, without starting over each time.",
+    studioFor: "For coaches, studios and gyms",
+    studioDescription:
+      "Your clients, your programs and their progress in one dashboard, with what each person shares with you.",
     spaceLink: "Explore Allfit Space",
     studioLink: "Explore Allfit Studio",
     spaceSectionLink: "More about Allfit Space",
@@ -199,11 +207,10 @@ export const content = {
     studioSectionCopy:
       "Studio works on each person's Fitness ID: you plan, follow their progress and run your operation without asking them to start over.",
     studioWindowAlt:
-      "Allfit Studio, Billing screen: who pays, which plan each person is on and when their next charge is.",
+      "Allfit Studio, Home screen: the active clients, last week's adherence and what is pending today.",
 
     statusLabel: "Waitlist",
     statusTitle: "We're building Allfit One.",
-    statusTitleLead: "We're building",
     statusCopy: "Allfit Space has a waitlist. Join it and we'll let you know when it opens.",
     waitlistOffer: "The first 100 people to confirm their email become its Founding Members.",
     tagline: "All the fitness in one place.",
