@@ -5,8 +5,8 @@ import * as m from "motion/react-m";
 
 /**
  * The Allfit Studio section's one object: a window on the real app. Both captures are the
- * app's billing screen, «Cobros», taken from Allfit Studio itself with sample data: who
- * pays the studio, on which plan, and when each next charge falls.
+ * app's home, «Inicio», taken from Allfit Studio itself with sample data: the active
+ * clients, last week's adherence and what waits for the studio that day.
  *
  * The window works instead of entering. Each capture comes in two pieces, the screen as it
  * loads and the whole page under its header, so the page can be read down as the reader
@@ -35,25 +35,25 @@ type Capture = {
 
 /** The app from 1024px: its sidebar beside the page. */
 const desktop: Capture = {
-  screen: "/images/studio/billing-desktop.webp",
-  page: "/images/studio/billing-desktop-page.webp",
+  screen: "/images/studio/home-desktop.webp",
+  page: "/images/studio/home-desktop-page.webp",
   width: 1280,
   height: 720,
   pageLeft: 272,
-  pageTop: 64,
-  pageHeight: 1312,
+  pageTop: 52,
+  pageHeight: 1203,
   travel: 420,
 };
 
 /** The app on a phone. */
 const mobile: Capture = {
-  screen: "/images/studio/billing-mobile.webp",
-  page: "/images/studio/billing-mobile-page.webp",
+  screen: "/images/studio/home-mobile.webp",
+  page: "/images/studio/home-mobile-page.webp",
   width: 390,
   height: 700,
   pageLeft: 0,
-  pageTop: 64,
-  pageHeight: 1272,
+  pageTop: 52,
+  pageHeight: 1400,
   travel: 420,
 };
 

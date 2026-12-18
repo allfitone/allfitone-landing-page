@@ -66,8 +66,9 @@
   .site-grid > * { min-width: 0; }
   .nav-link { @apply transition-colors hover:text-bolt; transition-duration: var(--afo-motion-feedback-duration); }
 
-  .hero-title-new { font-family: var(--afo-font-family-display); font-size: clamp(4.5rem, 12.2vw, 12.5rem); font-weight: var(--afo-font-weight-bold); letter-spacing: -.065em; line-height: .68; text-transform: uppercase; }
-  .hero-fitness { position: relative; width: max-content; color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--afo-color-neutral-chalk) 78%, transparent); }
+  /* The hero's headline: the tagline on two centred lines, the second in the brand's cyan. */
+  .hero-title { font-family: var(--afo-font-family-display); font-size: clamp(3rem, 8.2vw, 7.375rem); font-weight: var(--afo-font-weight-bold); letter-spacing: -.04em; line-height: .86; text-transform: uppercase; }
+  .hero-fitness { position: relative; display: inline-block; color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--afo-color-neutral-chalk) 92%, transparent); }
   /* The level that fills the word (src/components/hero-fitness.tsx): a solid copy behind a mask. The mask
      reaches past the word's box on every side, because the tight line height and the negative tracking
      let the glyphs out of it, the last S most of all; the copy's padding puts it back over the outline. */
@@ -75,23 +76,15 @@
   .hero-fitness-level > span { display: block; box-sizing: border-box; height: 100%; padding: .2em .16em .2em .08em; color: var(--afo-color-neutral-chalk); transform: translate3d(0, -100%, 0); }
   .hero-fitness-level > span::before { content: attr(data-text); }
   .hero-fitness[data-filled] .hero-fitness-level, .hero-fitness[data-filled] .hero-fitness-level > span { transform: none; }
-  .hero-place-break { display: inline; }
   .hero-lead { max-width: 46ch; font-size: 1.0625rem; line-height: 1.65; color: color-mix(in srgb, var(--afo-color-neutral-chalk) 78%, transparent); }
 
   .section-title { max-width: 13ch; font-family: var(--afo-font-family-display); font-size: clamp(3.6rem, 7vw, 7.6rem); font-weight: var(--afo-font-weight-bold); letter-spacing: var(--afo-letter-spacing-display); line-height: var(--afo-line-height-display); text-transform: uppercase; text-wrap: balance; }
   .section-lead { max-width: 46ch; font-size: 1rem; line-height: 1.75; }
   .eyebrow { @apply font-extrabold uppercase; font-size: var(--landing-type-label); letter-spacing: var(--landing-tracking-label); line-height: 1.4; }
 
-  /* The Allfit One wordmark as a title's last word. Its letters are 700 of the 756 units of its
-     box, so this height sets them at the type's cap height (0.7em) and the offsets drop the padding. */
-  .section-title .title-wordmark { display: inline-block; width: auto; height: 0.756em; margin-left: -0.02em; vertical-align: -0.028em; }
-  .product-section-wordmark { width: min(100%, 11rem); }
-  .product-section-wordmark svg { display: block; width: 100%; height: auto; }
-  .product-section-wordmark-dark { width: min(100%, 12rem); }
-  /* A shared height, not a shared width: the two wordmarks have different proportions,
-     and equal widths left the columns' copy a few pixels out of line. */
-  .product-definition-wordmark { width: auto; max-width: 100%; height: clamp(2.25rem, 4vw, 3.25rem); }
-  .product-definition-audience { margin-top: var(--afo-space-5); color: color-mix(in srgb, var(--afo-color-neutral-chalk) 88%, transparent); font-size: 1rem; font-weight: var(--afo-font-weight-semibold); line-height: 1.4; }
+  /* A product's wordmark, in the hero's cards and at the head of its own section. A shared
+     height, not a shared width: the two wordmarks have different proportions. */
+  .product-wordmark { display: block; width: auto; max-width: 100%; height: 34px; }
 
   .site-mobile-sheet { width: min(100vw, 38rem); max-width: none; border-left-color: var(--afo-color-border-subtle); background: color-mix(in srgb, var(--afo-color-ink-void) 98%, transparent); }
   .site-mobile-sheet-content { display: flex; min-height: 100%; flex-direction: column; justify-content: space-between; overflow-y: auto; padding: 7rem var(--afo-space-6) var(--afo-space-6); }
@@ -101,17 +94,145 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Hero
+   Homepage frame
+   The owner's December 2026 design: one centred column, 1248px with its gutters
+   (1140px of content at 1440px), sections 120px apart, and every block a rounded
+   card. `--landing-max` is the one value to change for a wider page.
+   The hero, the Fitness ID stage and the Allfit Studio card share one atmosphere:
+   two soft turquoise lights and a film grain over their ground.
 --------------------------------------------------------------------------- */
 
-/* A flat Void canvas. The grid texture, the cyan glow and the ghost "1" were removed: they
-   only signalled the genre. The product mockups left too: the headline and the two
-   products named under it carry the hero, and each product shows itself in its section. */
-.hero { background: var(--afo-color-ink-void); }
-/* From lg the lead and the action share the headline's grid row, and the headline's line
-   masks are positioned full-width blocks. Lift the copy above them, or the masks take its
-   hover, cursor and clicks. */
-.hero-copy { position: relative; z-index: 2; }
+:root {
+  --landing-max: 1248px;
+  --landing-gutter: clamp(20px, 4vw, 54px);
+  --landing-gap: 120px;
+  /* The ground of the raised blocks: the bar, the Fitness ID stage, the Studio card, the footer. */
+  --landing-surface: #071923;
+  --landing-hero: #050d18;
+  /* The Space phone's body, and the ground it stands on inside the chalk card. */
+  --landing-phone-body: #0b1016;
+  --landing-space-ground: #ddf7f8;
+  --landing-radius: 28px;
+  --landing-hairline: color-mix(in srgb, var(--afo-color-neutral-chalk) 10%, transparent);
+  --landing-glow: radial-gradient(70% 90% at 0% 0%, rgb(52 142 148 / .38) 0%, rgb(52 142 148 / 0) 66%), radial-gradient(60% 80% at 100% 100%, rgb(18 84 98 / .45) 0%, rgb(18 84 98 / 0) 70%);
+}
+
+.landing { background: var(--afo-color-ink-void); color: var(--afo-color-neutral-chalk); }
+.landing-shell { box-sizing: border-box; width: 100%; max-width: var(--landing-max); margin-inline: auto; padding-inline: var(--landing-gutter); }
+.landing-section { padding-top: var(--landing-gap); }
+/* The navbar floats 88px deep over the page. A section that opens with its own gap lands
+   flush, its title clear of the bar; the two product cards have no gap, so they stop under it. */
+[data-landing] section[id] { scroll-margin-top: 0; }
+[data-landing] :is(#allfit-space, #allfit-studio, .legacy-section-anchor) { scroll-margin-top: 7rem; }
+
+/* The grain sits over the ground and its lights, under everything the block holds. */
+.landing-atmosphere { position: relative; isolation: isolate; background-color: var(--landing-surface); background-image: var(--landing-glow); }
+.landing-atmosphere::before { content: ''; position: absolute; inset: 0; z-index: -1; background: url("/images/texture/grain.png") 0 0 / 220px 220px; opacity: .55; pointer-events: none; }
+
+/* A section opens with its title and its lead on one row, the lead on the title's last line. */
+.section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 64px; }
+.landing-title { font-family: var(--afo-font-family-display); font-size: clamp(2.5rem, 5vw, 4.25rem); font-weight: var(--afo-font-weight-semibold); letter-spacing: -.03em; line-height: .92; text-transform: uppercase; text-wrap: balance; }
+.landing-lead { font-size: 1.0625rem; line-height: 1.6; color: color-mix(in srgb, var(--afo-color-neutral-chalk) 72%, transparent); }
+.section-head > .landing-title { flex: 1 1 520px; }
+.section-head > .landing-lead { flex: 1 1 360px; max-width: 460px; }
+
+/* Links styled as buttons keep the Design System's button and take the design's measures:
+   a pill, its label at 600. The ghost is the outline on a dark ground. */
+.landing-action { gap: 8px; padding: 0 18px; font-size: .875rem; font-weight: var(--afo-font-weight-semibold); }
+.landing-action svg { width: 14px; height: 14px; }
+/* The new-tab arrow is drawn a little heavier than the icon set's, to sit with labels at 600 and up. */
+[data-landing] :is(.landing-action, .inline-link, .announcement-link, .product-column-link) svg { stroke-width: 2.4; }
+/* A filled action has no border to count in its width, and its label is Void. */
+.landing-action:not(.landing-action-ghost) { border-width: 0; color: var(--afo-color-ink-void); }
+.landing-action:not(.landing-action-ghost, .waitlist-action):hover { background: #68eef4; }
+.landing-action-ghost { border-color: color-mix(in srgb, var(--afo-color-neutral-chalk) 24%, transparent); color: var(--afo-color-neutral-chalk); }
+.landing-action-ghost:hover { border-color: var(--afo-color-brand-primary); background: transparent; color: var(--afo-color-neutral-chalk); }
+
+/* ---------------------------------------------------------------------------
+   Announcement bar and hero
+--------------------------------------------------------------------------- */
+
+/* The launch offer above the page. Its link keeps a 44px target inside the 44px bar. */
+.announcement { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 14px; box-sizing: border-box; min-height: 44px; padding: 8px 20px; background: var(--landing-surface); color: color-mix(in srgb, var(--afo-color-neutral-chalk) 78%, transparent); font-size: .8125rem; text-align: center; }
+.announcement-link { display: inline-flex; align-items: center; gap: 6px; min-height: var(--afo-space-touch-target); margin-block: -8px; color: var(--afo-color-brand-primary); font-weight: var(--afo-font-weight-bold); }
+.announcement-link svg { width: 14px; height: 14px; }
+
+/* The hero's ground, its three lights and the grain, rounded off where the page begins. */
+.hero { overflow: hidden; border-radius: 0 0 var(--landing-radius) var(--landing-radius); background-color: var(--landing-hero); background-image: none; }
+/* The hero's lights, under the grain. Each of the design's three is an element, placed and
+   sized as its gradient was (a centre and two radii, as shares of the hero); a fourth roams
+   between them and exists only while the ground moves. The outer element takes the
+   pointer's push and the inner one drifts (src/components/hero-lights.tsx). */
+.hero-lights { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
+.hero-light { position: absolute; display: block; will-change: transform; }
+.hero-light > span { display: block; width: 100%; height: 100%; will-change: transform; }
+.hero-light-near { left: -42%; top: -60%; width: 116%; height: 128%; }
+.hero-light-near > span { background: radial-gradient(ellipse closest-side, rgb(52 142 148 / .46) 0%, rgb(52 142 148 / 0) 64%); }
+.hero-light-far { left: 44%; top: -30%; width: 92%; height: 112%; }
+.hero-light-far > span { background: radial-gradient(ellipse closest-side, rgb(18 84 98 / .55) 0%, rgb(18 84 98 / 0) 70%); }
+.hero-light-low { left: -20%; top: 48%; width: 140%; height: 140%; }
+.hero-light-low > span { background: radial-gradient(ellipse closest-side, rgb(85 239 251 / .1) 0%, rgb(85 239 251 / 0) 70%); }
+.hero-light-roam { left: 24%; top: 6%; width: 52%; aspect-ratio: 1; }
+.hero-light-roam > span { background: radial-gradient(circle closest-side, rgb(96 209 214 / .16) 0%, rgb(52 142 148 / .09) 45%, rgb(52 142 148 / 0) 100%); opacity: 0; }
+/* The drift: a slow loop per light, each of its own length, so the ground never repeats as
+   a whole. Reduced motion keeps the design's still ground, without the roaming light. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-light-near > span { animation: hero-drift-near 18s ease-in-out infinite; }
+  .hero-light-far > span { animation: hero-drift-far 23s ease-in-out infinite; }
+  .hero-light-low > span { animation: hero-drift-low 15s ease-in-out infinite; }
+  .hero-light-roam > span { animation: hero-drift-roam 29s ease-in-out infinite, hero-light-in 2.4s ease-out both; }
+}
+@keyframes hero-drift-near { 0%, 100% { transform: none; } 35% { transform: translate(10%, 8%) scale(1.1); } 70% { transform: translate(-4%, 12%) scale(.94); } }
+@keyframes hero-drift-far { 0%, 100% { transform: none; } 40% { transform: translate(-12%, 9%) scale(1.12); } 75% { transform: translate(6%, -7%) scale(.95); } }
+@keyframes hero-drift-low { 0%, 100% { transform: none; } 30% { transform: translate(-9%, -7%) scale(1.06); } 65% { transform: translate(10%, -3%) scale(1.1); } }
+@keyframes hero-drift-roam { 0%, 100% { transform: translate(-50%, 6%); } 25% { transform: translate(-8%, 24%) scale(1.15); } 50% { transform: translate(46%, 4%) scale(.9); } 75% { transform: translate(10%, -14%) scale(1.1); } }
+@keyframes hero-light-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* The navbar: a bar that floats over the page and follows the reader. Its dock sticks to
+   the top and takes no room in the page; the bar hangs 16px under it, on the column (the
+   dock is a flow root so that margin stays inside it). The bar itself is drawn with
+   utilities in the markup. */
+.site-nav-dock { position: sticky; top: 0; z-index: 50; display: flow-root; height: 0; }
+.site-nav { margin-top: 16px; }
+/* The lockup of the homepage's footer. */
+.site-nav-lockup { display: block; width: auto; height: 34px; }
+
+.hero-intro { display: flex; flex-direction: column; align-items: center; padding-top: 156px; text-align: center; }
+.hero-summary { max-width: 640px; margin-top: 28px; color: color-mix(in srgb, var(--afo-color-neutral-chalk) 76%, transparent); font-size: 1.125rem; line-height: 1.56; }
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 36px; }
+/* A long label takes a second line on a narrow phone instead of leaving its container. */
+.hero-action { gap: 10px; max-width: 100%; min-height: 52px; padding: 6px 26px; font-size: .9375rem; text-align: center; white-space: normal; }
+.hero-action svg { width: 16px; height: 16px; }
+.hero-action.landing-action-ghost { border-color: color-mix(in srgb, var(--afo-color-neutral-chalk) 32%, transparent); background: color-mix(in srgb, var(--afo-color-ink-void) 32%, transparent); }
+.hero-action.landing-action-ghost:hover { background: color-mix(in srgb, var(--afo-color-ink-void) 32%, transparent); }
+.hero-partner { margin-top: 20px; color: color-mix(in srgb, var(--afo-color-neutral-chalk) 66%, transparent); font-size: .8125rem; }
+
+/* The two products under the headline: a column each, opened by a hairline, copy alone.
+   A phone reads them one under the other. */
+.product-columns { --product-rule: color-mix(in srgb, var(--afo-color-neutral-chalk) 12%, transparent); display: grid; margin-top: 56px; text-align: left; }
+.product-column { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; border-top: 1px solid var(--product-rule); padding-block: 32px; }
+.product-column-lockup { display: block; width: auto; height: 28px; }
+.product-column-audience { margin-top: 16px; font-size: 1rem; font-weight: var(--afo-font-weight-bold); line-height: 1.5; }
+.product-column-description { max-width: 420px; margin-top: 4px; color: color-mix(in srgb, var(--afo-color-neutral-chalk) 74%, transparent); font-size: .9375rem; line-height: 1.6; }
+/* A link in the text's own weight, not a button: the way to the product's landing. */
+.product-column-link { display: inline-flex; align-items: center; gap: 6px; min-height: var(--afo-space-touch-target); margin-top: 4px; color: var(--afo-color-brand-primary); font-size: .9375rem; font-weight: var(--afo-font-weight-bold); transition: gap var(--afo-motion-feedback-duration) var(--afo-motion-feedback-easing); }
+.product-column-link:hover { gap: 10px; }
+.product-column-link svg { width: 14px; height: 14px; }
+@media (min-width: 768px) {
+  .product-columns { margin-top: 88px; }
+  .product-column { padding-block: 40px; }
+  .product-column-lockup { height: 32px; }
+  .product-column-audience { margin-top: 20px; font-size: 1.0625rem; }
+  .product-column-description { margin-top: 6px; font-size: 1rem; }
+  .product-column-link { margin-top: 8px; }
+}
+/* Side by side, one hairline runs over both and a second one parts them. */
+@media (min-width: 960px) {
+  .product-columns { grid-template-columns: 1fr 1fr; border-top: 1px solid var(--product-rule); }
+  .product-column { border-top: 0; }
+  .product-column:first-child { border-right: 1px solid var(--product-rule); padding-right: 40px; }
+  .product-column:last-child { padding-left: 40px; }
+}
 
 /* ---------------------------------------------------------------------------
    Product objects: the Allfit Space phone and the Allfit Studio window, both
@@ -121,15 +242,27 @@
 
 
 
-/* Allfit Space section: one larger phone on Chalk, the session under way. Exercises are
-   hairline rows; the sets are short marks, filled once logged. Rows already finished
-   step back, the one she is on reads at full strength. */
-.space-phone-anchor { width: min(100%, 300px); }
+/* The two products, each in its own card, one under the other. */
+.product-sections { display: flex; flex-direction: column; gap: 16px; }
+
+/* Allfit Space section: a chalk card, its copy beside the phone. The phone stands on its
+   own ground, 300px wide and 56px from the top, and the card's foot cuts it: the session's
+   totals and the sets being logged stay in view. On the narrowest phones it shrinks to
+   keep its frame inside the card. */
+.space-section { display: flex; flex-wrap: wrap; overflow: hidden; border-radius: var(--landing-radius); background: var(--afo-color-neutral-chalk); color: var(--afo-color-ink-void); }
+.space-section-copy { display: flex; flex: 1 1 480px; flex-direction: column; align-items: flex-start; box-sizing: border-box; padding: clamp(28px, 5vw, 72px); }
+.space-section-copy .landing-title { margin-top: 36px; }
+.space-section-copy .landing-lead { max-width: 500px; margin-top: 24px; color: color-mix(in srgb, var(--afo-color-ink-void) 72%, transparent); }
+.space-section-copy .inline-link { margin-top: 24px; }
+.space-section-media { position: relative; flex: 1 1 340px; min-height: 480px; overflow: hidden; background: var(--landing-space-ground); }
+.space-phone-anchor { position: absolute; top: 56px; right: 0; left: 0; width: min(300px, calc(100% - 3rem)); margin-inline: auto; }
 /* The Space landing's phone: its frame, and a capture of the app. The capture keeps its
    own shape and is centred, so anything placed over it sits on the capture's pixels at
-   every width. Sizes inside are the app's own points: the capture is 402pt wide. */
-.space-phone { position: relative; width: 100%; aspect-ratio: 1206 / 2622; padding: 3.2%; border: 1.5px solid color-mix(in srgb, var(--afo-color-brand-primary) 34%, transparent); border-radius: 15% / 7%; background: var(--afo-color-ink-carbon); box-shadow: 0 32px 70px color-mix(in srgb, var(--afo-color-ink-void) 26%, transparent), 0 8px 18px color-mix(in srgb, var(--afo-color-ink-void) 14%, transparent); }
-.space-phone-screen { position: relative; overflow: hidden; width: 100%; height: 100%; border-radius: 12.5% / 5.8%; background: var(--afo-color-ink-panel); }
+   every width. Sizes inside are the app's own points: the capture is 402pt wide. The
+   frame's measures are shares of its width, set where 300px gives the design's: 10px of
+   body around the screen, corners of 44px outside and 34px inside. */
+.space-phone { position: relative; box-sizing: border-box; width: 100%; aspect-ratio: 1206 / 2622; padding: 3.333%; border: 1.5px solid color-mix(in srgb, var(--afo-color-brand-primary) 34%, transparent); border-radius: 14.667% / 6.746%; background: var(--landing-phone-body); box-shadow: 0 32px 70px color-mix(in srgb, var(--afo-color-ink-void) 26%, transparent), 0 8px 18px color-mix(in srgb, var(--afo-color-ink-void) 14%, transparent); }
+.space-phone-screen { position: relative; overflow: hidden; width: 100%; height: 100%; border-radius: 12.27% / 5.4%; background: var(--afo-color-ink-panel); }
 .space-phone-capture { --pt: calc(100cqw / 402); position: absolute; top: 0; left: 50%; height: 100%; aspect-ratio: 720 / 1566; transform: translateX(-50%); container-type: inline-size; color: var(--space-app-text); --space-app-text: #fbffff; --space-app-muted: #8798a0; --space-app-surface: #0b151d; --space-app-canvas: #060f15; }
 .space-phone-capture img { display: block; width: 100%; height: 100%; }
 /* A number the capture shows, drawn over it so it can change. */
@@ -154,10 +287,6 @@
 .space-set-pulse { position: absolute; width: calc(var(--pt) * 34); height: calc(var(--pt) * 34); border: 1.5px solid var(--afo-color-brand-primary); border-radius: calc(var(--pt) * 10); pointer-events: none; }
 
 
-.product-definitions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--afo-space-20); border-block: 1px solid var(--afo-color-border-subtle); }
-.product-definition { min-width: 0; padding-block: var(--afo-space-10); }
-.product-definition-app { padding-right: var(--afo-space-8); }
-.product-definition-studio { border-left: 1px solid var(--afo-color-border-subtle); padding-left: var(--afo-space-8); }
 .legacy-section-anchor { position: absolute; top: 0; left: 0; width: 1px; height: 1px; }
 
 /* ---------------------------------------------------------------------------
@@ -168,57 +297,58 @@
    figures: each row a dimmed label and its value at full strength, tabular, so
    the eye reads the numbers she loses. No cyan: the section names the problem.
    The ledger acts instead of entering: as it crosses the viewport each figure is
-   struck out and its row dims, top to bottom, until only the word on the left is
-   at full strength. Scrolling back restores them.
+   struck out and steps back to its label's strength, top to bottom, until only the
+   word on the left is at full strength. Scrolling back restores them. Struck out,
+   it is the design as drawn.
+   The two columns are one card, the right one a shade lighter; under 760px of
+   card they stack.
 --------------------------------------------------------------------------- */
 
-.ledger { display: grid; gap: var(--afo-space-12); border-top: 1px solid color-mix(in srgb, var(--afo-color-neutral-chalk) 24%, transparent); padding-top: var(--afo-space-8); }
-.ledger-label { font-size: var(--landing-type-label); font-weight: var(--afo-font-weight-extrabold); letter-spacing: var(--landing-tracking-label); text-transform: uppercase; color: color-mix(in srgb, var(--afo-color-neutral-chalk) 60%, transparent); }
-.ledger-keep-value { margin-top: var(--afo-space-6); font-family: var(--afo-font-family-display); font-size: clamp(4.5rem, 11vw, 9rem); font-weight: var(--afo-font-weight-bold); letter-spacing: -.045em; line-height: .85; text-transform: uppercase; color: var(--afo-color-neutral-chalk); }
-.ledger-list { margin-top: var(--afo-space-4); }
-.ledger-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--afo-space-6); border-bottom: 1px solid var(--afo-color-border-subtle); padding-block: var(--afo-space-4); color: color-mix(in srgb, var(--afo-color-neutral-chalk) 62%, transparent); font-family: var(--afo-font-family-display); font-size: clamp(1.15rem, 2.4vw, 1.65rem); font-weight: var(--afo-font-weight-semibold); letter-spacing: var(--afo-letter-spacing-tight); line-height: 1.05; text-transform: uppercase; }
-.ledger-item:last-child { border-bottom: 0; }
-.ledger-value { position: relative; color: var(--afo-color-neutral-chalk); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
-.ledger-value::after { content: ''; position: absolute; inset-inline: -.14em; top: 50%; height: max(1.5px, .055em); background: color-mix(in srgb, var(--afo-color-neutral-chalk) 82%, transparent); transform: scaleX(0); transform-origin: left center; }
-.ledger-item[data-left] { color: color-mix(in srgb, var(--afo-color-neutral-chalk) 34%, transparent); }
-.ledger-item[data-left] .ledger-value { color: color-mix(in srgb, var(--afo-color-neutral-chalk) 54%, transparent); }
+.ledger { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); margin-top: 56px; overflow: hidden; border: 1px solid var(--landing-hairline); border-radius: var(--afo-radius-panel); background: color-mix(in srgb, var(--afo-color-neutral-chalk) 2%, transparent); }
+.ledger-keep { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 24px; padding: 40px; }
+.ledger-lose { display: flex; flex-direction: column; align-items: flex-start; padding: 40px; background: color-mix(in srgb, var(--afo-color-neutral-chalk) 3.5%, transparent); }
+.ledger-label { font-size: var(--landing-type-label); font-weight: var(--afo-font-weight-extrabold); letter-spacing: var(--landing-tracking-label); line-height: 1.4; text-transform: uppercase; color: color-mix(in srgb, var(--afo-color-neutral-chalk) 66%, transparent); }
+.ledger-keep-value { font-family: var(--afo-font-family-display); font-size: clamp(5.5rem, 13vw, 11rem); font-weight: var(--afo-font-weight-bold); letter-spacing: -.045em; line-height: .8; text-transform: uppercase; color: var(--afo-color-neutral-chalk); }
+.ledger-list { align-self: stretch; margin-top: 16px; font-family: var(--afo-font-family-display); font-weight: var(--afo-font-weight-semibold); line-height: 1.05; text-transform: uppercase; }
+.ledger-item { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; border-bottom: 1px solid var(--landing-hairline); padding-block: 14px; }
+.ledger-item:last-child { border-bottom: 0; padding-bottom: 0; }
+.ledger-item dt { color: color-mix(in srgb, var(--afo-color-neutral-chalk) 58%, transparent); font-size: 1.375rem; }
+.ledger-value { position: relative; color: var(--afo-color-neutral-chalk); font-size: 1.625rem; white-space: nowrap; }
+/* The stroke sits where the type's own line-through falls (0.55em down), as an element so it can be drawn in. */
+.ledger-value::after { content: ''; position: absolute; inset-inline: 0; top: .55em; height: 2px; background: color-mix(in srgb, var(--afo-color-neutral-chalk) 85%, transparent); transform: scaleX(0); transform-origin: left center; }
+.ledger-item[data-left] .ledger-value { color: color-mix(in srgb, var(--afo-color-neutral-chalk) 58%, transparent); }
 .ledger-item[data-left] .ledger-value::after { transform: scaleX(1); }
 
 /* ---------------------------------------------------------------------------
    Fitness ID
-   The whole region is a slanted plate that echoes the brand mark geometry.
-   This is the one place the diagonal language is spent at section scale.
+   The card stands on a stage with the page's atmosphere, beside the three
+   controls it acts out, each a card of its own. The control being acted out
+   takes the cyan: its title, its border and a wash of it.
 --------------------------------------------------------------------------- */
 
-section[id].fid-section {
-  --fid-slant: clamp(1.75rem, 4.5vw, 5rem);
-  position: relative;
-  z-index: 1;
-  overflow: hidden;
-  margin-block: calc(var(--fid-slant) * -1);
-  padding-block: calc(var(--fid-slant) + 5rem);
-  clip-path: polygon(0 var(--fid-slant), 100% 0, 100% calc(100% - var(--fid-slant)), 0 100%);
-  scroll-margin-top: calc(7rem + var(--fid-slant));
-}
+.fid-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 16px; margin-top: 56px; }
+.fid-stage { display: flex; align-items: center; justify-content: center; overflow: hidden; padding: clamp(20px, 4vw, 48px); border: 1px solid var(--landing-hairline); border-radius: var(--afo-radius-panel); }
 
-.fid-card { position: relative; max-width: 34rem; overflow: hidden; border: 1px solid color-mix(in srgb, var(--afo-color-brand-primary) 20%, transparent); border-radius: var(--afo-radius-panel); background: var(--afo-color-ink-panel); padding: var(--afo-space-6) var(--afo-space-6) 0; box-shadow: var(--afo-shadow-card); }
+.fid-card { position: relative; width: 100%; max-width: 420px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--afo-color-brand-primary) 20%, transparent); border-radius: var(--afo-radius-card); background: var(--landing-surface); padding: 24px 24px 0; box-shadow: 0 28px 80px color-mix(in srgb, var(--afo-color-ink-void) 48%, transparent); }
 .fid-card-head { display: flex; align-items: center; gap: var(--afo-space-3); }
+/* The mark keeps its width when the head runs out of room; the name wraps instead. */
+.fid-card-head > svg { flex: none; }
 .fid-card-title { font-family: var(--afo-font-family-display); font-size: 1.25rem; font-weight: var(--afo-font-weight-bold); letter-spacing: .02em; line-height: 1; text-transform: uppercase; }
-.fid-card-list { margin-top: var(--afo-space-6); }
-.fid-card-row { display: flex; align-items: center; justify-content: space-between; gap: var(--afo-space-4); border-top: 1px solid var(--afo-color-border-subtle); padding-block: var(--afo-space-3); font-family: var(--afo-font-family-display); font-size: clamp(1.05rem, 2vw, 1.4rem); font-weight: var(--afo-font-weight-semibold); letter-spacing: var(--afo-letter-spacing-tight); line-height: 1.05; text-transform: uppercase; }
-.fid-card-foot { margin-inline: calc(var(--afo-space-6) * -1); margin-top: var(--afo-space-6); background: var(--afo-color-brand-primary); padding: var(--afo-space-4) var(--afo-space-6); color: var(--afo-color-ink-void); font-size: var(--landing-type-label); font-weight: var(--afo-font-weight-extrabold); letter-spacing: var(--landing-tracking-label); text-transform: uppercase; }
+.fid-card-list { margin-top: 24px; }
+.fid-card-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--landing-hairline); padding-block: 12px; font-family: var(--afo-font-family-display); font-size: 1.25rem; font-weight: var(--afo-font-weight-semibold); letter-spacing: -.01em; line-height: 1.05; text-transform: uppercase; }
+.fid-card-foot { margin: 24px -24px 0; background: var(--afo-color-brand-primary); padding: 16px 24px; color: var(--afo-color-ink-void); font-size: var(--landing-type-label); font-weight: var(--afo-font-weight-extrabold); letter-spacing: var(--landing-tracking-label); line-height: 1.4; text-transform: uppercase; }
 
-.fid-controls { margin-top: var(--afo-space-10); border-top: 1px solid var(--afo-color-border-subtle); }
-.fid-control { border-bottom: 1px solid var(--afo-color-border-subtle); padding-block: var(--afo-space-6); }
+.fid-controls { display: flex; flex-direction: column; gap: 16px; }
+.fid-control { display: flex; flex: 1 1 auto; flex-direction: column; justify-content: center; padding: 32px; border: 1px solid var(--landing-hairline); border-radius: var(--afo-radius-panel); background: color-mix(in srgb, var(--afo-color-neutral-chalk) 3%, transparent); transition: border-color .3s var(--landing-ease), background-color .3s var(--landing-ease); }
+.fid-control[data-active="true"] { border-color: color-mix(in srgb, var(--afo-color-brand-primary) 35%, transparent); background: color-mix(in srgb, var(--afo-color-brand-primary) 6%, transparent); }
+.fid-control-copy { max-width: 460px; margin-top: 10px; color: color-mix(in srgb, var(--afo-color-neutral-chalk) 72%, transparent); font-size: .9375rem; line-height: 1.6; }
 /* The card acts out the controls (src/components/fitness-id-section.tsx): a shared row and
-   the control being acted out take the cyan, and the card casts more shadow once picked up.
-   Motion springs the knobs and the card; colour only fades. */
-.fid-card { transition: box-shadow .5s var(--landing-ease); }
-.fid-card[data-stage="keep"] { box-shadow: var(--afo-shadow-floating); }
+   the control being acted out take the cyan. Motion springs the knobs and the card;
+   colour only fades. */
 .fid-card-row { transition: color .3s var(--landing-ease) var(--wave, 0s); }
 .fid-card-row[data-on="true"] { color: var(--afo-color-brand-primary); }
-.fid-switch { display: inline-flex; flex: none; align-items: center; width: 2rem; height: 1.125rem; border-radius: 999px; padding: 3px; box-shadow: inset 0 0 0 1px var(--afo-color-border-strong); transition: background-color .3s var(--landing-ease) var(--wave, 0s), box-shadow .3s var(--landing-ease) var(--wave, 0s); }
-.fid-switch-knob { display: block; width: .75rem; height: .75rem; border-radius: 999px; background: var(--afo-color-neutral-steel); transition: background-color .3s var(--landing-ease) var(--wave, 0s); }
+.fid-switch { display: inline-flex; flex: none; align-items: center; width: 2rem; height: 1.125rem; border-radius: 999px; padding: 3px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--afo-color-neutral-chalk) 30%, transparent); transition: background-color .3s var(--landing-ease) var(--wave, 0s), box-shadow .3s var(--landing-ease) var(--wave, 0s); }
+.fid-switch-knob { display: block; width: .75rem; height: .75rem; border-radius: 999px; background: color-mix(in srgb, var(--afo-color-neutral-chalk) 50%, transparent); transition: background-color .3s var(--landing-ease) var(--wave, 0s); }
 .fid-card-row[data-on="true"] .fid-switch { background: var(--afo-color-brand-primary); box-shadow: inset 0 0 0 1px var(--afo-color-brand-primary); }
 .fid-card-row[data-on="true"] .fid-switch-knob { background: var(--afo-color-ink-void); }
 /* The control being acted out, named on the card: the three names share one cell and
@@ -228,24 +358,37 @@ section[id].fid-section {
 .fid-card-status span[data-active="true"] { opacity: 1; transition-delay: .15s; }
 .fid-control-title { transition: color .3s var(--landing-ease); }
 .fid-control[data-active="true"] .fid-control-title { color: var(--afo-color-brand-primary); }
-.fid-control-title { font-family: var(--afo-font-family-display); font-size: clamp(1.35rem, 2.4vw, 1.75rem); font-weight: var(--afo-font-weight-semibold); letter-spacing: var(--afo-letter-spacing-tight); line-height: 1; text-transform: uppercase; }
+.fid-control-title { font-family: var(--afo-font-family-display); font-size: 2rem; font-weight: var(--afo-font-weight-semibold); letter-spacing: -.025em; line-height: 1; text-transform: uppercase; }
 
 /* ---------------------------------------------------------------------------
    Studio
 --------------------------------------------------------------------------- */
 
-/* Allfit Studio section: a window on the real app, where the studio reads the session
-   the Space phone shows under way. The page inside moves under the app's own sidebar
-   and header as the reader scrolls (src/components/studio-window.tsx). */
+/* Allfit Studio section: a card with the page's atmosphere. Its head sets the wordmark
+   and the title beside the lead; under it, a window on the real app. */
+.studio-section { overflow: hidden; border: 1px solid var(--landing-hairline); border-radius: var(--landing-radius); }
+.studio-section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 64px; padding: clamp(28px, 5vw, 56px) clamp(24px, 5vw, 56px) 0; }
+.studio-section-title { display: flex; flex: 1 1 520px; flex-direction: column; align-items: flex-start; }
+.studio-section-title .landing-title { margin-top: 36px; }
+.studio-section-copy { display: flex; flex: 1 1 340px; flex-direction: column; align-items: flex-start; max-width: 440px; }
+.studio-section-copy .landing-lead { color: color-mix(in srgb, var(--afo-color-neutral-chalk) 76%, transparent); }
+.studio-section-copy .inline-link { margin-top: 16px; }
+/* The window runs off the card: the card's foot cuts it. Below 1024px it is the app on
+   a phone, centred, showing its first 400px. From 1024px it is the app with its sidebar,
+   off the right edge too, cut at five to two. */
+.studio-section-media { height: 400px; margin: 48px clamp(24px, 5vw, 56px) 0; overflow: hidden; }
+/* The window on the real app. The page inside moves under the app's own sidebar and
+   header as the reader scrolls (src/components/studio-window.tsx). */
 .studio-window-frame { position: relative; }
-.studio-window { position: relative; overflow: hidden; border: 1px solid color-mix(in srgb, var(--afo-color-neutral-white) 14%, transparent); border-radius: var(--afo-radius-panel); background: var(--afo-color-ink-void); box-shadow: 0 40px 90px -30px color-mix(in srgb, var(--afo-color-neutral-black) 70%, transparent); }
+.studio-window { position: relative; overflow: hidden; border: 1px solid color-mix(in srgb, var(--afo-color-neutral-chalk) 14%, transparent); border-radius: 14px 14px 0 0; background: var(--afo-color-ink-void); box-shadow: 0 28px 80px color-mix(in srgb, var(--afo-color-ink-void) 48%, transparent); }
 .studio-window img { display: block; width: 100%; height: auto; }
 .studio-window-page { position: absolute; overflow: hidden; }
 /* One capture per layout: the app on a phone below 1024px, with its sidebar from there. */
 .studio-window[data-screen='desktop'] { display: none; }
 .studio-window[data-screen='mobile'] { max-width: 390px; margin-inline: auto; }
 @media (min-width: 1024px) {
-  .studio-window[data-screen='desktop'] { display: block; }
+  .studio-section-media { height: auto; aspect-ratio: 5 / 2; margin-right: 0; }
+  .studio-window[data-screen='desktop'] { display: block; border-radius: 14px 0 0; }
   .studio-window[data-screen='mobile'] { display: none; }
 }
 
@@ -253,17 +396,46 @@ section[id].fid-section {
    Waitlist
 --------------------------------------------------------------------------- */
 
-/* The homepage's close: the Allfit Space waitlist lives on space.allfit.one, so the
-   section states the offer once, in chalk, and its action opens that page. */
-.waitlist-offer { max-width: 46ch; margin-top: var(--afo-space-5); color: var(--afo-color-neutral-chalk); font-size: 1rem; font-weight: var(--afo-font-weight-semibold); line-height: 1.6; text-wrap: pretty; }
-.waitlist-action { margin-top: var(--afo-space-8); }
+/* The homepage's close, a card on the brand's cyan: the Allfit Space waitlist lives on
+   space.allfit.one, so the section states the offer and its action, in Void, opens that page. */
+.waitlist-card { display: flex; flex-direction: column; align-items: center; padding: clamp(48px, 7.4vw, 104px) clamp(20px, 3vw, 32px); border-radius: var(--landing-radius); background: var(--afo-color-brand-primary); color: var(--afo-color-ink-void); text-align: center; }
+.waitlist-title { font-family: var(--afo-font-family-display); font-size: clamp(3rem, 7vw, 6.25rem); font-weight: var(--afo-font-weight-bold); letter-spacing: -.04em; line-height: .88; text-transform: uppercase; text-wrap: balance; }
+.waitlist-copy { max-width: 520px; margin-top: 28px; font-size: 1.125rem; line-height: 1.56; }
+.waitlist-offer { max-width: 520px; margin-top: 12px; font-size: 1rem; font-weight: var(--afo-font-weight-bold); line-height: 1.6; }
+.landing-action.waitlist-action { gap: 10px; max-width: 100%; min-height: 56px; margin-top: 36px; padding: 6px 28px; text-align: center; white-space: normal; background: var(--afo-color-ink-void); color: var(--afo-color-neutral-chalk); font-size: .9375rem; }
+.waitlist-action svg { width: 16px; height: 16px; }
+.landing-action.waitlist-action:hover { background: #0a2029; }
 
 .inline-link { display: inline-flex; min-height: var(--afo-space-touch-target); align-items: center; gap: var(--afo-space-2); font-size: var(--landing-type-control); font-weight: var(--afo-font-weight-extrabold); letter-spacing: var(--landing-tracking-control); text-transform: uppercase; color: var(--afo-color-text-accent); transition: gap var(--afo-motion-feedback-duration) var(--afo-motion-feedback-easing); }
 .inline-link:hover { gap: var(--afo-space-3); }
-.inline-link.inline-link-on-light { color: var(--afo-color-ink-void); }
+.inline-link svg { width: 14px; height: 14px; }
+.inline-link.inline-link-on-light { color: var(--afo-color-ink-void); text-decoration: underline; text-underline-offset: 5px; }
 
 /* ---------------------------------------------------------------------------
-   Footer
+   Homepage footer
+   The one block that is not a card: its ground runs the page's whole width and
+   to its end, and its content keeps the column. The brand and the tagline beside
+   three columns of links, then NVIDIA Inception's band and the copyright line, each
+   under a hairline. The badge keeps its own colours and built-in clear space.
+   The ambassador pages keep the footer below this one.
+--------------------------------------------------------------------------- */
+
+.home-footer { margin-top: 96px; padding-block: clamp(32px, 5vw, 64px) 28px; background: var(--landing-surface); }
+.home-footer-main { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 48px; }
+.home-footer-brand { flex: 1 1 300px; }
+.home-footer-tagline { max-width: 5.75em; margin-top: 24px; font-family: var(--afo-font-family-display); font-size: 2.5rem; font-weight: var(--afo-font-weight-semibold); letter-spacing: -.03em; line-height: .88; text-transform: uppercase; }
+.home-footer-nav { flex: 0 1 190px; }
+.home-footer-nav-title { margin-bottom: 12px; color: var(--afo-color-text-accent); font-size: var(--landing-type-label); font-weight: var(--afo-font-weight-extrabold); letter-spacing: var(--landing-tracking-label); line-height: 1.4; text-transform: uppercase; }
+.home-footer-link { display: flex; align-items: center; min-height: var(--afo-space-touch-target); color: color-mix(in srgb, var(--afo-color-neutral-chalk) 76%, transparent); font-size: .875rem; transition: color var(--afo-motion-feedback-duration) var(--afo-motion-feedback-easing); }
+.home-footer-link:hover { color: var(--afo-color-text-accent); }
+.home-footer-partner { display: flex; flex-direction: column; align-items: center; gap: 20px; margin-top: 56px; border-top: 1px solid var(--landing-hairline); padding-block: 32px; text-align: center; }
+.home-footer-badge { width: 160px; height: auto; }
+.home-footer-partner-copy { font-size: .9375rem; font-weight: var(--afo-font-weight-semibold); line-height: 1.4; }
+.home-footer-partner-legal { max-width: 640px; margin-top: 6px; color: color-mix(in srgb, var(--afo-color-neutral-chalk) 62%, transparent); font-size: .75rem; line-height: 1.5; }
+.home-footer-meta { border-top: 1px solid var(--landing-hairline); padding-top: 20px; color: color-mix(in srgb, var(--afo-color-neutral-chalk) 62%, transparent); font-size: var(--landing-type-label); font-weight: var(--afo-font-weight-bold); letter-spacing: var(--landing-tracking-label); line-height: 1.5; text-align: center; text-transform: uppercase; }
+
+/* ---------------------------------------------------------------------------
+   Ambassador pages' footer
 --------------------------------------------------------------------------- */
 
 .site-footer { background: var(--afo-color-ink-void); padding: 0 var(--afo-space-5) var(--afo-space-6); color: var(--afo-color-neutral-white); }
@@ -271,14 +443,6 @@ section[id].fid-section {
 .footer-main { display: grid; gap: var(--afo-space-12); padding-block: clamp(3.5rem, 8vw, 7rem); }
 .footer-brand { align-self: start; }
 .footer-tagline { max-width: 11ch; font-family: var(--afo-font-family-display); font-size: clamp(2.5rem, 9vw, 4.5rem); font-weight: var(--afo-font-weight-semibold); letter-spacing: var(--afo-letter-spacing-display); line-height: .88; text-transform: uppercase; text-wrap: balance; }
-/* NVIDIA Inception gets its own band between the footer columns and the legal line: badge, membership
-   line and NVIDIA's verbatim trademark notice stacked on one centered axis, like the copyright below it.
-   The badge keeps its own colors and built-in clear space. */
-.footer-partner { display: grid; justify-items: center; gap: var(--afo-space-6); border-top: 1px solid color-mix(in srgb, var(--afo-color-neutral-chalk) 12%, transparent); padding-block: var(--afo-space-16); text-align: center; }
-.footer-partner-badge { width: 12.5rem; height: auto; }
-.footer-partner-text { display: grid; justify-items: center; gap: var(--afo-space-2); }
-.footer-partner-copy { font-size: 1.25rem; font-weight: var(--afo-font-weight-semibold); line-height: 1.4; text-wrap: balance; }
-.footer-partner-legal { max-width: 70ch; color: color-mix(in srgb, var(--afo-color-neutral-chalk) 52%, transparent); font-size: .8125rem; line-height: 1.6; text-wrap: balance; }
 .footer-nav-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--afo-space-10) var(--afo-space-6); }
 .footer-nav { min-width: 0; }
 .footer-nav-grid > .footer-nav:last-child { grid-column: 1 / -1; }
@@ -290,7 +454,6 @@ section[id].fid-section {
 .footer-link:focus-visible { color: var(--afo-color-text-accent); outline: 2px solid var(--afo-color-brand-primary); outline-offset: 2px; }
 .footer-link-mark { flex: none; color: var(--afo-color-text-accent); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .75rem; }
 .footer-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--afo-space-4) var(--afo-space-8); border-top: 1px solid color-mix(in srgb, var(--afo-color-neutral-chalk) 12%, transparent); padding-block: var(--afo-space-6); color: color-mix(in srgb, var(--afo-color-neutral-chalk) 52%, transparent); font-size: var(--landing-type-label); font-weight: var(--afo-font-weight-bold); letter-spacing: var(--landing-tracking-label); line-height: 1.5; text-transform: uppercase; }
-.footer-meta-centered { justify-content: center; }
 
 /* ---------------------------------------------------------------------------
    Subpages: the legal pages
@@ -583,7 +746,7 @@ section[id].fid-section {
    showed no focus at all. This rule is unlayered so it wins: a Void gap and a light-cyan
    ring, which reads on the dark, chalk and cyan sections alike. Footer links keep their outline. */
 :is(a:not(.footer-link), [data-slot]):focus-visible { outline: none; box-shadow: 0 0 0 2px var(--afo-color-ink-void), 0 0 0 4px var(--afo-color-brand-light); }
-:is(.nav-link, .inline-link):focus-visible { border-radius: var(--afo-radius-xs); }
+:is(.nav-link, .inline-link, .announcement-link, .product-column-link, .home-footer-link):focus-visible { border-radius: var(--afo-radius-xs); }
 
 .locale-toggle { gap: 2px; padding: 2px; }
 .locale-toggle-item { min-width: 36px; min-height: 36px; padding: var(--afo-space-1) var(--afo-space-2); font-size: var(--landing-type-control); }
@@ -620,13 +783,15 @@ section[id].fid-section {
 
 @media (max-width: 767px) {
   .site-grid { max-width: 100vw; }
-  .hero-title-new { max-width: 100%; font-size: clamp(3.9rem, 17vw, 5rem); line-height: .74; }
-  .hero-place-break { display: block; }
-  .product-definitions { grid-template-columns: 1fr; margin-top: 3.5rem; }
-  .product-definition { padding-block: var(--afo-space-10); }
-  .product-definition-app { padding-right: 0; }
-  .product-definition-studio { border-top: 1px solid var(--afo-color-border-subtle); border-left: 0; padding-left: 0; }
-  .fid-card-foot { margin-inline: calc(var(--afo-space-6) * -1); }
+}
+
+/* On the narrowest phones the Fitness ID card gives its frame's room to its head, where
+   the name and the longest control («Tú te lo llevas») share one line. */
+@media (max-width: 379px) {
+  .fid-stage { padding: 12px; }
+  .fid-card { padding-inline: 16px; }
+  .fid-card-head { gap: var(--afo-space-2); }
+  .fid-card-foot { margin-inline: -16px; padding-inline: 16px; }
 }
 
 @media (min-width: 400px) {
@@ -639,24 +804,12 @@ section[id].fid-section {
   .site-mobile-sheet-content { padding-inline: var(--afo-space-10); }
 }
 
-@media (min-width: 768px) {
-  .ledger { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 0; }
-  .ledger-keep { padding-right: var(--afo-space-10); }
-  .ledger-lose { border-left: 1px solid var(--afo-color-border-subtle); padding-left: var(--afo-space-10); }
-
-  section[id].fid-section { padding-block: calc(var(--fid-slant) + 7rem); }
-}
-
 @media (min-width: 1024px) {
   .site-footer { padding-inline: var(--afo-space-8); }
   .footer-main { grid-template-columns: minmax(18rem, .85fr) minmax(0, 1.35fr); align-items: start; gap: clamp(5rem, 9vw, 10rem); }
   .footer-tagline { font-size: clamp(3.5rem, 4.4vw, 4.5rem); }
   .footer-brand { grid-column: 1; grid-row: 1; }
   .footer-nav-grid { grid-column: 2; grid-row: 1; }
-  .space-phone-anchor { width: 320px; }
-  section[id].fid-section { padding-block: calc(var(--fid-slant) + 9rem); }
-  .fid-card { padding-inline: var(--afo-space-8); }
-  .fid-card-foot { margin-inline: calc(var(--afo-space-8) * -1); padding-inline: var(--afo-space-8); }
   .hero-lead { font-size: 1.125rem; }
   .section-lead { font-size: 1.125rem; line-height: 1.7; }
 }
@@ -665,7 +818,6 @@ section[id].fid-section {
   .hero-fitness { -webkit-text-stroke: 0; }
   .hero-fitness { color: CanvasText; }
   .hero-fitness-level { display: none; }
-  section[id].fid-section { clip-path: none; margin-block: 0; }
   .legal-contents-link[aria-current="true"] { border-left-color: Highlight; }
   .legal-contact-link { border-color: LinkText; }
 }
@@ -698,14 +850,13 @@ section[id].fid-section {
   /* Backwards fill only: a finished entrance stops applying, so the text returns to its normal rendering. */
   .hero-line > span { animation: landing-rise 1.1s var(--landing-ease) backwards; }
   .hero-line:nth-child(2) > span { animation-delay: 110ms; }
-  .hero-line:nth-child(3) > span { animation-delay: 220ms; }
   .hero-enter { animation: landing-lift 1s var(--landing-ease) backwards; animation-delay: calc(520ms + var(--i, 0) * 120ms); }
 
   /* The hero's FITNESS fills: its mask and its copy move against each other, on the same curve. */
   .hero-fitness-level, .hero-fitness-level > span { transition: transform .85s cubic-bezier(.65, 0, .35, 1); will-change: transform; }
 
-  /* The ledger's figures are struck out by the scroll; the stroke is drawn, the row dims. */
-  .ledger-item, .ledger-value { transition: color .5s var(--landing-ease); }
+  /* The ledger's figures are struck out by the scroll; the stroke is drawn, the figure dims. */
+  .ledger-value { transition: color .5s var(--landing-ease); }
   .ledger-value::after { transition: transform .55s var(--landing-ease); }
 
   /* Hidden states arm instantly; the transitions live on the revealed states. */

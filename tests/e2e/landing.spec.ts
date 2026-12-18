@@ -41,15 +41,18 @@ test("answers unknown languages and paths with a 404", async ({ request }) => {
 
 test("links each product to its own landing in the page language, in a new tab", async ({ page }) => {
   for (const [language, newTab, links] of [
+    // The hero names Allfit Studio twice: beside the waitlist action and in its own column.
     ["es", "(se abre en una pestaña nueva)", [
-      ["#home", "Conoce Allfit Space", "space"],
-      ["#home", "Conoce Allfit Studio", "studio"],
+      [".hero-actions", "Conoce Allfit Studio", "studio"],
+      [".product-columns", "Conoce Allfit Space", "space"],
+      [".product-columns", "Conoce Allfit Studio", "studio"],
       ["#allfit-space", "Más sobre Allfit Space", "space"],
       ["#allfit-studio", "Más sobre Allfit Studio", "studio"],
     ]],
     ["en", "(opens in a new tab)", [
-      ["#home", "Explore Allfit Space", "space"],
-      ["#home", "Explore Allfit Studio", "studio"],
+      [".hero-actions", "Explore Allfit Studio", "studio"],
+      [".product-columns", "Explore Allfit Space", "space"],
+      [".product-columns", "Explore Allfit Studio", "studio"],
       ["#allfit-space", "More about Allfit Space", "space"],
       ["#allfit-studio", "More about Allfit Studio", "studio"],
     ]],
@@ -199,7 +202,7 @@ for (const [screen, viewport] of [
     // One real capture of the app per layout, described for who cannot see it.
     await expect(shown).toBeVisible();
     await expect(hidden).toBeHidden();
-    await expect(shown.getByRole("img")).toHaveAttribute("alt", /Allfit Studio, pantalla Cobros/);
+    await expect(shown.getByRole("img")).toHaveAttribute("alt", /Allfit Studio, pantalla Inicio/);
 
     // Below the fold the page is at its top.
     await placeStudioWindow(page, 0.9);
@@ -222,14 +225,16 @@ for (const [screen, viewport] of [
   });
 }
 
-test("links styled as buttons show a visible keyboard focus ring", async ({ page }) => {
+test("the hero's links show a visible keyboard focus ring", async ({ page }) => {
   await page.goto("/es");
 
-  // The hero action (while the waitlist is open), then each product link: all render through buttonVariants().
+  // The hero's actions (the waitlist one while it is open) render through buttonVariants();
+  // each product column's link is plain text. Both take the same ring.
   const actions = [
     ...(waitlistOpen ? [page.locator(".hero-actions").getByRole("link", { name: /Únete a la lista de Allfit Space/ })] : []),
-    page.getByRole("link", { name: "Conoce Allfit Space" }),
-    page.getByRole("link", { name: "Conoce Allfit Studio" }),
+    page.locator(".hero-actions").getByRole("link", { name: "Conoce Allfit Studio" }),
+    page.locator(".product-columns").getByRole("link", { name: "Conoce Allfit Space" }),
+    page.locator(".product-columns").getByRole("link", { name: "Conoce Allfit Studio" }),
   ];
   // The ring's outer color is the brand-light token, resolved the way the browser reports it.
   const ringColor = await page.evaluate(() => {
@@ -530,13 +535,14 @@ test("the Fitness ID card acts out its controls one after another once it is in 
   // The list passing under a still cursor is not the reader pointing at a control.
   const concede = await page.locator(".fid-control", { hasText: "Tú concedes" }).boundingBox();
   if (!concede) throw new Error("the controls are not on screen");
-  await page.mouse.move(concede.x + 40, concede.y - 140);
-  await page.mouse.wheel(0, 160);
+  // The cursor waits just above the control, clear of the navbar that floats over the page.
+  await page.mouse.move(concede.x + 40, concede.y - 60);
+  await page.mouse.wheel(0, 100);
   await page.waitForTimeout(400);
   // The control really is under the cursor now.
   const under = await page.evaluate(
     ([x, y]) => document.elementFromPoint(x, y)?.closest(".fid-control")?.textContent ?? "",
-    [concede.x + 40, concede.y - 140],
+    [concede.x + 40, concede.y - 60],
   );
   expect(under).toContain("Tú concedes");
   await expect(card).toHaveAttribute("data-stage", "keep");
@@ -548,16 +554,20 @@ test("the Fitness ID card acts out its controls one after another once it is in 
   await expect(card).toHaveAttribute("data-stage", "grant");
 });
 
-test("on a phone the Fitness ID card plays with its controls still below the fold", async ({ page }) => {
+test("on a phone the Fitness ID card names the control it acts out, with the later ones still below the fold", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/es");
   const card = page.locator(".fid-card");
+  const controls = page.locator(".fid-control");
 
   await placeFitnessIdCard(page, 0.2);
   await expect(card).toHaveAttribute("data-stage", "grant");
-  await expect(page.locator(".fid-controls")).not.toBeInViewport();
+  // The first control shows under the card; the two the card goes on to act out do not.
+  await expect(controls.nth(1)).not.toBeInViewport();
+  await expect(controls.nth(2)).not.toBeInViewport();
   await expect(card.locator(".fid-card-status [data-active='true']")).toHaveText("Tú concedes");
   await expect(card).toHaveAttribute("data-stage", "keep");
+  await expect(card.locator(".fid-card-status [data-active='true']")).toHaveText("Tú te lo llevas");
 });
 
 /** Puts the top of the Allfit Space phone at a share of the viewport height, with no smooth scrolling. */
