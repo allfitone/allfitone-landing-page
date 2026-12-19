@@ -122,8 +122,10 @@
 .landing-section { padding-top: var(--landing-gap); }
 /* The navbar floats 88px deep over the page. A section that opens with its own gap lands
    flush, its title clear of the bar; the two product cards have no gap, so they stop under it. */
-[data-landing] section[id] { scroll-margin-top: 0; }
-[data-landing] :is(#allfit-space, #allfit-studio, .legacy-section-anchor) { scroll-margin-top: 7rem; }
+/* A section opened from a link stops under the announcement while it is open (its height
+   comes from src/components/announcement-bar.tsx), and those two also clear the navbar. */
+[data-landing] section[id] { scroll-margin-top: var(--announcement-height, 0px); }
+[data-landing] :is(#allfit-space, #allfit-studio, .legacy-section-anchor) { scroll-margin-top: calc(7rem + var(--announcement-height, 0px)); }
 
 /* The grain sits over the ground and its lights, under everything the block holds. */
 .landing-atmosphere { position: relative; isolation: isolate; background-color: var(--landing-surface); background-image: var(--landing-glow); }
@@ -137,23 +139,27 @@
 .section-head > .landing-lead { flex: 1 1 360px; max-width: 460px; }
 
 /* Links styled as buttons keep the Design System's button and take the design's measures:
-   a pill, its label at 600. The ghost is the outline on a dark ground. */
-.landing-action { gap: 8px; padding: 0 18px; font-size: .875rem; font-weight: var(--afo-font-weight-semibold); }
+   a pill, its label at 600 in Void, with no border to count in its width. */
+.landing-action { gap: 8px; border-width: 0; padding: 0 18px; color: var(--afo-color-ink-void); font-size: .875rem; font-weight: var(--afo-font-weight-semibold); }
 .landing-action svg { width: 14px; height: 14px; }
 /* The new-tab arrow is drawn a little heavier than the icon set's, to sit with labels at 600 and up. */
 [data-landing] :is(.landing-action, .inline-link, .announcement-link, .product-column-link) svg { stroke-width: 2.4; }
-/* A filled action has no border to count in its width, and its label is Void. */
-.landing-action:not(.landing-action-ghost) { border-width: 0; color: var(--afo-color-ink-void); }
-.landing-action:not(.landing-action-ghost, .waitlist-action):hover { background: #68eef4; }
-.landing-action-ghost { border-color: color-mix(in srgb, var(--afo-color-neutral-chalk) 24%, transparent); color: var(--afo-color-neutral-chalk); }
-.landing-action-ghost:hover { border-color: var(--afo-color-brand-primary); background: transparent; color: var(--afo-color-neutral-chalk); }
+.landing-action:not(.waitlist-action):hover { background: #68eef4; }
 
 /* ---------------------------------------------------------------------------
    Announcement bar and hero
 --------------------------------------------------------------------------- */
 
-/* The launch offer above the page. Its link keeps a 44px target inside the 44px bar. */
-.announcement { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 14px; box-sizing: border-box; min-height: 44px; padding: 8px 20px; background: var(--landing-surface); color: color-mix(in srgb, var(--afo-color-neutral-chalk) 78%, transparent); font-size: .8125rem; text-align: center; }
+/* The launch offer above the page. Its link keeps a 44px target inside the 44px bar, and
+   the button that closes it sits at the bar's end, clear of the centred line. */
+.announcement { position: relative; box-sizing: border-box; min-height: 44px; padding: 8px 48px 8px 16px; background: var(--landing-surface); color: color-mix(in srgb, var(--afo-color-neutral-chalk) 78%, transparent); font-size: .8125rem; text-align: center; }
+.announcement-body { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 14px; min-height: 28px; }
+.announcement-close { position: absolute; top: 0; right: 2px; color: color-mix(in srgb, var(--afo-color-neutral-chalk) 64%, transparent); }
+.announcement-close:hover { color: var(--afo-color-neutral-chalk); }
+@media (min-width: 1024px) {
+  .announcement { padding-inline: 56px; }
+  .announcement-close { right: 8px; }
+}
 .announcement-link { display: inline-flex; align-items: center; gap: 6px; min-height: var(--afo-space-touch-target); margin-block: -8px; color: var(--afo-color-brand-primary); font-weight: var(--afo-font-weight-bold); }
 .announcement-link svg { width: 14px; height: 14px; }
 
@@ -188,11 +194,13 @@
 @keyframes hero-drift-roam { 0%, 100% { transform: translate(-50%, 6%); } 25% { transform: translate(-8%, 24%) scale(1.15); } 50% { transform: translate(46%, 4%) scale(.9); } 75% { transform: translate(10%, -14%) scale(1.1); } }
 @keyframes hero-light-in { from { opacity: 0; } to { opacity: 1; } }
 
-/* The navbar: a bar that floats over the page and follows the reader. Its dock sticks to
-   the top and takes no room in the page; the bar hangs 16px under it, on the column (the
-   dock is a flow root so that margin stays inside it). The bar itself is drawn with
+/* The top of the page stays with the reader: the announcement at the screen's edge and
+   the navbar floating 16px under it, or under the edge once the announcement is closed.
+   The navbar's dock takes no room in the page, so the hero begins behind the bar (the dock
+   is a flow root so the bar's margin stays inside it). The bar itself is drawn with
    utilities in the markup. */
-.site-nav-dock { position: sticky; top: 0; z-index: 50; display: flow-root; height: 0; }
+.site-top { position: sticky; top: 0; z-index: 50; }
+.site-nav-dock { display: flow-root; height: 0; }
 .site-nav { margin-top: 16px; }
 /* The lockup of the homepage's footer. */
 .site-nav-lockup { display: block; width: auto; height: 34px; }
@@ -203,8 +211,6 @@
 /* A long label takes a second line on a narrow phone instead of leaving its container. */
 .hero-action { gap: 10px; max-width: 100%; min-height: 52px; padding: 6px 26px; font-size: .9375rem; text-align: center; white-space: normal; }
 .hero-action svg { width: 16px; height: 16px; }
-.hero-action.landing-action-ghost { border-color: color-mix(in srgb, var(--afo-color-neutral-chalk) 32%, transparent); background: color-mix(in srgb, var(--afo-color-ink-void) 32%, transparent); }
-.hero-action.landing-action-ghost:hover { background: color-mix(in srgb, var(--afo-color-ink-void) 32%, transparent); }
 .hero-partner { margin-top: 20px; color: color-mix(in srgb, var(--afo-color-neutral-chalk) 66%, transparent); font-size: .8125rem; }
 
 /* The two products under the headline: a column each, opened by a hairline, copy alone.
