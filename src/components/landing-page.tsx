@@ -19,6 +19,7 @@ import {
 import { FoundationIcon } from "@allfitone/react/icons";
 import { cn } from "@allfitone/react/lib/utils";
 
+import { AnnouncementBar } from "@/components/announcement-bar";
 import { FitnessIdSection } from "@/components/fitness-id-section";
 import { HeroFitness } from "@/components/hero-fitness";
 import { stagger, useLandingMotion } from "@/components/landing-motion";
@@ -200,22 +201,24 @@ export function LandingPage({ language }: { language: Language }) {
   return (
     <LazyMotion features={loadMotionFeatures} strict>
     <main data-landing className="landing min-h-screen overflow-x-clip">
-      {/* The launch offer, above everything, beside the way to the waitlist. Closed, the
-          bar goes with every other waitlist action. */}
+      {/* The announcement and the navbar stay with the reader, the navbar 16px under the
+          announcement, or under the screen's edge once the reader closes it. */}
+      <div className="site-top">
+      {/* The launch offer, above everything, beside the way to the waitlist. With the
+          waitlist closed, the bar goes with every other waitlist action. */}
       {waitlistOpen ? (
-        <div className="announcement">
+        <AnnouncementBar closeLabel={copy.closeAnnouncement}>
           <p>{copy.announcement}</p>
           <a {...waitlistLink} className="announcement-link">
             {copy.navAction}
             <NewTabHint copy={copy} />
             <FoundationIcon name="external" size="sm" decorative />
           </a>
-        </div>
+        </AnnouncementBar>
       ) : null}
 
-      {/* The navbar floats over the page and stays with the reader: a bar on the page's
-          column, under the announcement at the top and 16px from the edge after it. Its
-          dock takes no room, so the hero begins under it. */}
+      {/* The navbar floats over the page: a bar on the page's column. Its dock takes no
+          room, so the hero begins under it. */}
       <div className="site-nav-dock">
         <div className="landing-shell">
           <nav
@@ -226,9 +229,8 @@ export function LandingPage({ language }: { language: Language }) {
               <BrandLockup surface="dark" className="h-8 w-auto" aria-hidden="true" />
             </a>
 
-            {/* The links stay centred on the bar; the actions take one extra column on the right,
-                overlapping the links' area where it is empty, so the waitlist action never wraps
-                or spills past the bar at 1024px. */}
+            {/* The links stay centred on the bar; the language switch and, below 1024px, the menu
+                sit at its right end. */}
             <div className="col-span-6 hidden justify-center gap-6 text-xs font-bold uppercase tracking-[.12em] text-white/64 lg:col-start-4 lg:row-start-1 lg:flex">
               {primaryLinks.map(([href, label]) => (
                 <a key={href} href={href} className="nav-link inline-flex min-h-11 items-center">{label}</a>
@@ -239,15 +241,8 @@ export function LandingPage({ language }: { language: Language }) {
               <div className="hidden min-[400px]:block">
                 <LanguageSwitch language={language} label={copy.selectLanguage} />
               </div>
-              {/* The navbar's action is the page's conversion: it opens the Allfit Space waitlist, like
-                  the hero's. While the waitlist is closed there is no action. */}
-              {waitlistOpen ? (
-                <a {...waitlistLink} className="ml-auto hidden min-h-11 items-center gap-2 whitespace-nowrap text-xs font-extrabold uppercase tracking-[.12em] text-white sm:flex">
-                  {copy.navAction}
-                  <NewTabHint copy={copy} />
-                  <FoundationIcon name="external" size="sm" className="text-bolt" decorative />
-                </a>
-              ) : null}
+              {/* The bar carries no waitlist action: the announcement right above it and the hero
+                  already do. */}
               <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
                 <SheetTrigger
                   render={<IconButton aria-label={copy.openMenu} variant="outline" className="ml-auto sm:ml-0 lg:hidden" />}
@@ -301,6 +296,7 @@ export function LandingPage({ language }: { language: Language }) {
           </nav>
         </div>
       </div>
+      </div>
 
       <section id="home" className="hero landing-atmosphere">
         <HeroLights />
@@ -311,22 +307,17 @@ export function LandingPage({ language }: { language: Language }) {
               <span className="hero-line"><span className="text-bolt">IN ONE PLACE.</span></span>
             </h1>
             <p className="hero-summary hero-enter">{copy.heroLead}</p>
-            {/* Both products are one step away: the waitlist for Allfit Space, and Allfit
-                Studio's own landing. */}
-            <div style={stagger(1)} className="hero-actions hero-enter">
-              {waitlistOpen ? (
+            {/* The hero's one action is the page's conversion, the Allfit Space waitlist. Each
+                product's landing is one step away in its column below. */}
+            {waitlistOpen ? (
+              <div style={stagger(1)} className="hero-actions hero-enter">
                 <a {...waitlistLink} className={cn(buttonVariants({ size: "lg" }), "landing-action hero-action")}>
                   {copy.heroAction}
                   <NewTabHint copy={copy} />
                   <FoundationIcon name="external" data-icon="inline-end" decorative />
                 </a>
-              ) : null}
-              <a {...productSiteLink("studio", language)} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "landing-action landing-action-ghost hero-action")}>
-                {copy.studioLink}
-                <NewTabHint copy={copy} />
-                <FoundationIcon name="external" data-icon="inline-end" decorative />
-              </a>
-            </div>
+              </div>
+            ) : null}
             <p style={stagger(2)} className="hero-partner hero-enter">{copy.inceptionMember}</p>
           </div>
 

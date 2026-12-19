@@ -41,16 +41,14 @@ test("answers unknown languages and paths with a 404", async ({ request }) => {
 
 test("links each product to its own landing in the page language, in a new tab", async ({ page }) => {
   for (const [language, newTab, links] of [
-    // The hero names Allfit Studio twice: beside the waitlist action and in its own column.
+    // The hero links each product from its own column, and again from the product's section.
     ["es", "(se abre en una pestaña nueva)", [
-      [".hero-actions", "Conoce Allfit Studio", "studio"],
       [".product-columns", "Conoce Allfit Space", "space"],
       [".product-columns", "Conoce Allfit Studio", "studio"],
       ["#allfit-space", "Más sobre Allfit Space", "space"],
       ["#allfit-studio", "Más sobre Allfit Studio", "studio"],
     ]],
     ["en", "(opens in a new tab)", [
-      [".hero-actions", "Explore Allfit Studio", "studio"],
       [".product-columns", "Explore Allfit Space", "space"],
       [".product-columns", "Explore Allfit Studio", "studio"],
       ["#allfit-space", "More about Allfit Space", "space"],
@@ -72,13 +70,16 @@ test("links each product to its own landing in the page language, in a new tab",
   }
 });
 
-test("the navbar and the mobile menu open the Allfit Space waitlist in a new tab, not email", async ({ page }) => {
+test("the announcement and the mobile menu open the Allfit Space waitlist in a new tab, not email", async ({ page }) => {
   test.skip(!waitlistOpen, waitlistClosed);
   await page.goto("/es");
-  const navAction = page.getByRole("navigation", { name: "Navegación principal" }).getByRole("link", { name: "Únete a la lista (se abre en una pestaña nueva)", exact: true });
-  await expect(navAction).toHaveAttribute("href", "https://space.allfit.one/es/waitlist");
-  await expect(navAction).toHaveAttribute("target", "_blank");
-  await expect(navAction).toHaveAttribute("rel", "noopener noreferrer");
+  const barAction = page.locator(".announcement").getByRole("link", { name: "Únete a la lista (se abre en una pestaña nueva)", exact: true });
+  await expect(barAction).toHaveAttribute("href", "https://space.allfit.one/es/waitlist");
+  await expect(barAction).toHaveAttribute("target", "_blank");
+  await expect(barAction).toHaveAttribute("rel", "noopener noreferrer");
+  // The navbar under it carries no waitlist action of its own, and the hero has one action.
+  await expect(page.getByRole("navigation", { name: "Navegación principal" }).locator("a[href*='/waitlist']")).toHaveCount(0);
+  await expect(page.locator(".hero-actions").getByRole("link")).toHaveCount(1);
 
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto("/es");
@@ -88,6 +89,32 @@ test("the navbar and the mobile menu open the Allfit Space waitlist in a new tab
   const menuAction = dialog.getByRole("link", { name: /Únete a la lista de Allfit Space/ });
   await expect(menuAction).toHaveAttribute("href", "https://space.allfit.one/es/waitlist");
   await expect(menuAction).toHaveAttribute("target", "_blank");
+});
+
+test("the announcement stays with the reader and closes until the page loads again", async ({ page }) => {
+  test.skip(!waitlistOpen, waitlistClosed);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/es");
+  const bar = page.locator(".announcement");
+  const navbar = page.getByRole("navigation", { name: "Navegación principal" });
+  await expect(bar).toContainText("Las primeras 100 personas que confirmen su correo serán Founding Members de Allfit Space.");
+
+  // Down the page the bar is still at the screen's edge, and the navbar floats 16px under it.
+  await page.evaluate(() => window.scrollTo({ top: 2400, behavior: "instant" }));
+  const stuck = await bar.boundingBox();
+  if (!stuck) throw new Error("the announcement is not on screen");
+  expect(stuck.y).toBe(0);
+  await expect.poll(async () => (await navbar.boundingBox())?.y).toBe(stuck.height + 16);
+
+  // Closed, it leaves the navbar alone at the top and hands it the keyboard.
+  await bar.getByRole("button", { name: "Cerrar anuncio" }).click();
+  await expect(bar).toHaveCount(0);
+  await expect.poll(async () => (await navbar.boundingBox())?.y).toBe(16);
+  await expect(navbar.getByRole("link", { name: "Allfit One, inicio" })).toBeFocused();
+
+  // Nothing is stored in the browser: it is back when the page loads again.
+  await page.reload();
+  await expect(bar).toBeVisible();
 });
 
 test("the homepage closes with the offer and the way to the Allfit Space waitlist, with no form", async ({ page }) => {
@@ -228,11 +255,10 @@ for (const [screen, viewport] of [
 test("the hero's links show a visible keyboard focus ring", async ({ page }) => {
   await page.goto("/es");
 
-  // The hero's actions (the waitlist one while it is open) render through buttonVariants();
+  // The hero's action (there while the waitlist is open) renders through buttonVariants();
   // each product column's link is plain text. Both take the same ring.
   const actions = [
     ...(waitlistOpen ? [page.locator(".hero-actions").getByRole("link", { name: /Únete a la lista de Allfit Space/ })] : []),
-    page.locator(".hero-actions").getByRole("link", { name: "Conoce Allfit Studio" }),
     page.locator(".product-columns").getByRole("link", { name: "Conoce Allfit Space" }),
     page.locator(".product-columns").getByRole("link", { name: "Conoce Allfit Studio" }),
   ];
@@ -534,15 +560,18 @@ test("the Fitness ID card acts out its controls one after another once it is in 
 
   // The list passing under a still cursor is not the reader pointing at a control.
   const concede = await page.locator(".fid-control", { hasText: "Tú concedes" }).boundingBox();
-  if (!concede) throw new Error("the controls are not on screen");
-  // The cursor waits just above the control, clear of the navbar that floats over the page.
-  await page.mouse.move(concede.x + 40, concede.y - 60);
-  await page.mouse.wheel(0, 100);
+  const floating = await page.locator(".site-nav").boundingBox();
+  if (!concede || !floating) throw new Error("the controls are not on screen");
+  // The cursor waits just under the bars that float over the page, above the control.
+  const restY = floating.y + floating.height + 12;
+  expect(restY).toBeLessThan(concede.y);
+  await page.mouse.move(concede.x + 40, restY);
+  await page.mouse.wheel(0, concede.y - restY + 30);
   await page.waitForTimeout(400);
   // The control really is under the cursor now.
   const under = await page.evaluate(
     ([x, y]) => document.elementFromPoint(x, y)?.closest(".fid-control")?.textContent ?? "",
-    [concede.x + 40, concede.y - 60],
+    [concede.x + 40, restY],
   );
   expect(under).toContain("Tú concedes");
   await expect(card).toHaveAttribute("data-stage", "keep");
