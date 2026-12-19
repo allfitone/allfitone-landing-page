@@ -2,7 +2,8 @@
 
 import { useEffect } from "react";
 import { BrandLockup } from "@allfitone/react/brand";
-import { FoundationIcon } from "@allfitone/react/icons";
+import { buttonVariants } from "@allfitone/react/components/button";
+import { cn } from "@allfitone/react/lib/utils";
 
 /**
  * The 404 copy is English-only, so the document language follows it while the
@@ -42,23 +43,17 @@ export function NotFoundView() {
 
       <section className="relative z-10 mx-auto grid h-[calc(100svh-88px)] w-full max-w-[1500px] grid-cols-[minmax(0,1fr)] items-center gap-10 px-5 py-14 md:px-8 md:py-20 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
         <div className="relative z-10 min-w-0 max-w-xl">
-          <p className="eyebrow text-bolt">You&apos;ve reached the edge</p>
-          <h1 className="mt-5 max-w-[8ch] font-display text-[clamp(4.4rem,10vw,9rem)] font-bold uppercase leading-[0.75] tracking-[-0.055em]">
+          <h1 className="max-w-[8ch] font-display text-[clamp(4.4rem,10vw,9rem)] font-bold uppercase leading-[0.75] tracking-[-0.055em]">
             Page not found.
           </h1>
           <p className="mt-7 max-w-md text-sm leading-7 text-white/55 md:text-base">
             The page you&apos;re looking for has moved or doesn&apos;t exist. Return to the starting point and keep moving.
           </p>
-          {/* A plain anchor preserves the project's link-as-button semantics. */}
+          {/* The way out is the site's filled action, the same pill as the homepage's. A plain
+              anchor preserves the project's link-as-button semantics. */}
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-          <a
-            href="/"
-            className="group mt-9 inline-flex min-h-14 items-center gap-4 text-xs font-extrabold uppercase tracking-[0.14em] text-white/60 outline-none transition-colors hover:text-white focus-visible:text-white"
-          >
-            <span className="flex size-14 items-center justify-center rounded-full border border-bolt/30 bg-bolt/5 text-bolt transition-colors group-hover:bg-bolt group-hover:text-void group-focus-visible:bg-bolt group-focus-visible:text-void group-focus-visible:ring-2 group-focus-visible:ring-bolt group-focus-visible:ring-offset-4 group-focus-visible:ring-offset-void">
-              <FoundationIcon name="back" size="sm" decorative />
-            </span>
-            <span>Back to home</span>
+          <a href="/" className={cn(buttonVariants({ size: "lg" }), "landing-action hero-action mt-9")}>
+            Back to home
           </a>
         </div>
 
