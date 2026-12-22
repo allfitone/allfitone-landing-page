@@ -562,6 +562,13 @@
 .legal-facts dt { color: color-mix(in srgb, var(--afo-color-neutral-chalk) 72%, transparent); font-size: .9375rem; line-height: 1.5; }
 .legal-facts dd { color: var(--afo-color-neutral-chalk); font-size: 1rem; font-weight: var(--afo-font-weight-semibold); font-variant-numeric: tabular-nums; line-height: 1.5; }
 .legal-section h2 + .legal-facts { margin-top: var(--afo-space-6); }
+/* Terms and values one per row, for more facts than the two columns of .legal-facts hold. */
+.fact-rows { max-width: 62ch; margin-top: var(--afo-space-8); border-top: 1px solid var(--afo-color-border-subtle); }
+.fact-rows > div { display: grid; grid-template-columns: minmax(6.5rem, 10rem) minmax(0, 1fr); gap: var(--afo-space-4); border-bottom: 1px solid var(--afo-color-border-subtle); padding-block: var(--afo-space-3); line-height: 1.5; }
+.fact-rows dt { color: color-mix(in srgb, var(--afo-color-neutral-chalk) 72%, transparent); }
+.fact-rows dd { overflow-wrap: anywhere; color: var(--afo-color-neutral-chalk); font-weight: var(--afo-font-weight-semibold); }
+.source-links { margin-top: var(--afo-space-4); }
+.source-links .legal-section-link { margin-top: 0; }
 .legal-facts + .legal-text { margin-top: var(--afo-space-6); }
 
 .legal-controls { margin-top: var(--afo-space-8); border-top: 1px solid var(--afo-color-border-subtle); }
