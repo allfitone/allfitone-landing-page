@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 
+import { aiInformationPath } from "@/lib/ai-information";
 import { ambassadorPath, visibleAmbassadors } from "@/lib/ambassadors/registry";
 import { languages } from "@/lib/content";
 import { legalDocumentSlugs, legalPath } from "@/lib/legal/documents";
@@ -11,6 +12,7 @@ import { localizedPath } from "@/lib/site-config";
 const paths = [
   ...languages.flatMap((language) => [
     localizedPath(language),
+    localizedPath(language, aiInformationPath),
     localizedPath(language, legalPath()),
     ...legalDocumentSlugs.map((slug) => localizedPath(language, legalPath(slug))),
   ]),
