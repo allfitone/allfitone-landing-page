@@ -12,7 +12,7 @@ const pages = [
   { path: aiInformationPath, lastModified: new Date("2026-12-22"), changeFrequency: "monthly", priority: 0.5, image: false },
   { path: "/legal", lastModified: new Date("2026-11-07"), changeFrequency: "yearly", priority: 0.3, image: false },
   { path: "/legal/terms", lastModified: new Date("2026-11-07"), changeFrequency: "yearly", priority: 0.4, image: false },
-  { path: "/legal/privacy", lastModified: new Date("2026-11-10"), changeFrequency: "yearly", priority: 0.4, image: false },
+  { path: "/legal/privacy", lastModified: new Date("2026-12-26"), changeFrequency: "yearly", priority: 0.4, image: false },
   { path: "/legal/analytics", lastModified: new Date("2026-11-07"), changeFrequency: "yearly", priority: 0.4, image: false },
 ] as const;
 
