@@ -127,7 +127,7 @@ test("the homepage closes with the offer and the way to the Allfit Space waitlis
     const waitlist = page.locator("#waitlist");
     await expect(waitlist).toContainText(offer);
     await expect(page.locator("form")).toHaveCount(0);
-    // The form, the referral links and the offer's terms live on space.allfit.one.
+    // The form and the offer's terms live on space.allfit.one.
     const link = waitlist.getByRole("link", { name: action });
     await expect(link).toHaveAttribute("href", `https://space.allfit.one/${language}/waitlist`);
     await expect(link).toHaveAttribute("target", "_blank");
