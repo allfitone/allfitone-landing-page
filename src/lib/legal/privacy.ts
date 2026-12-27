@@ -82,6 +82,7 @@ export const privacyPolicy = {
         title: "Proveedores y transferencias",
         content: [
           "Usamos proveedores de infraestructura en la nube que pueden alojar datos fuera de Colombia, con garantías adecuadas de protección. La analítica opcional se procesa en PostHog, en Estados Unidos.",
+          "Si reconoces una comida con una foto o autorizas a Spot, lo necesario para esa tarea se envía a Claude, un modelo de inteligencia artificial de Anthropic que funciona en Amazon Web Services, en Estados Unidos. No enviamos tu nombre, tu correo, tu teléfono, tu documento, tu dirección ni tu foto de perfil, y la foto de la comida va sin su ubicación. Allá no se guarda ni se usa para entrenar modelos.",
           "Nuestros proveedores tratan los datos solo para prestarnos su servicio.",
         ],
       },
@@ -197,6 +198,7 @@ export const privacyPolicy = {
         title: "Providers and transfers",
         content: [
           "We use cloud infrastructure providers that may host data outside Colombia, with adequate protection safeguards. Optional analytics is processed by PostHog, in the United States.",
+          "If you recognize a meal with a photo or authorize Spot, what that task needs is sent to Claude, an Anthropic artificial intelligence model running on Amazon Web Services, in the United States. We do not send your name, email, phone number, ID, address or profile photo, and the photo of the meal goes without its location. It is not stored there or used to train models.",
           "Our providers process data only to provide their service to us.",
         ],
       },
