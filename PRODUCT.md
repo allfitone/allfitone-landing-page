@@ -227,7 +227,7 @@ The long-term direction may combine a useful free training experience with paid 
 
 ### Launch offer
 
-The owner's launch plan (November 2026) sets it, and it is Allfit Space's: the first 100 people who confirm their email on the Allfit Space waitlist are its Founding Members, and each person's referral link earns months of Allfit Pro. The waitlist and its terms live on space.allfit.one; this site states the offer in one line and links there. The former offer, three months of Allfit Pro for the first 100, is superseded.
+The owner's launch plan (November 2026) sets it, and it is Allfit Space's: the first 100 people who confirm their email on the Allfit Space waitlist are its Founding Members. There are no referrals: the owner withdrew them on 24 December 2026. The waitlist and its terms live on space.allfit.one; this site states the offer in one line and links there. The former offer, three months of Allfit Pro for the first 100, is superseded.
 
 ### Marketplace
 

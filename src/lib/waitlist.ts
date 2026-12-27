@@ -3,9 +3,8 @@ import { productSiteUrl } from "@/lib/site-config";
 
 /**
  * The Allfit Space waitlist lives on space.allfit.one (`/{lang}/waitlist`), with its
- * form, its referral links and the Founding Members' terms. The owner moved it there in
- * November 2026: the list is Allfit Space's alone, and the referral links people share
- * are Allfit Space links. This site only leads to it.
+ * form and the Founding Members' terms. The owner moved it there in November 2026: the
+ * list is Allfit Space's alone. This site only leads to it.
  *
  * Whether this site shows the waitlist at all. Closed, the homepage drops its waitlist
  * section and every «Únete a la lista» action. Open since November 2026 (TECH-297), when
