@@ -1,21 +1,9 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { LazyMotion } from "motion/react";
-import { BrandLockup, ProductLockup, ProductWordmark } from "@allfitone/react/brand";
+import { ProductLockup, ProductWordmark } from "@allfitone/react/brand";
 import { buttonVariants } from "@allfitone/react/components/button";
-import { IconButton } from "@allfitone/react/components/icon-button";
-import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@allfitone/react/components/sheet";
 import { FoundationIcon } from "@allfitone/react/icons";
 import { cn } from "@allfitone/react/lib/utils";
 
@@ -23,17 +11,18 @@ import { AnnouncementBar } from "@/components/announcement-bar";
 import { FitnessIdSection } from "@/components/fitness-id-section";
 import { HeroFitness } from "@/components/hero-fitness";
 import { stagger, useLandingMotion } from "@/components/landing-motion";
-import { LanguageSwitch } from "@/components/language-switch";
+import { NewTabHint } from "@/components/new-tab-hint";
 import { RevealTitle } from "@/components/reveal-title";
 import { useScrollSteps, type ScrollWindow } from "@/components/scroll-steps";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteNav } from "@/components/site-nav";
 import { SpacePhone } from "@/components/space-phone";
 import { SpotSection } from "@/components/spot-section";
 import { HeroLights } from "@/components/hero-lights";
 import { StudioWindow } from "@/components/studio-window";
 import { content, type Language, type LocalizedContent } from "@/lib/content";
-import { legalChrome, legalDocumentSlugs, legalPath } from "@/lib/legal/documents";
-import { localizedPath, productSiteUrl, siteConfig } from "@/lib/site-config";
-import { spaceWaitlistUrl, waitlistOpen } from "@/lib/waitlist";
+import { productSiteUrl } from "@/lib/site-config";
+import { spaceWaitlistLink, waitlistOpen } from "@/lib/waitlist";
 
 
 /**
@@ -42,15 +31,6 @@ import { spaceWaitlistUrl, waitlistOpen } from "@/lib/waitlist";
  */
 function productSiteLink(product: "space" | "studio", language: Language) {
   return { href: productSiteUrl(product, language), target: "_blank", rel: "noopener noreferrer" } as const;
-}
-
-/** The Allfit Space waitlist, on space.allfit.one: every waitlist action here opens it, in a new tab. */
-function spaceWaitlistLink(language: Language) {
-  return { href: spaceWaitlistUrl(language), target: "_blank", rel: "noopener noreferrer" } as const;
-}
-
-function NewTabHint({ copy }: { copy: LocalizedContent }) {
-  return <span className="sr-only"> {copy.opensInNewTab}</span>;
 }
 
 /**
@@ -186,19 +166,10 @@ function WaitlistSection({ copy, language }: { copy: LocalizedContent; language:
 }
 
 export function LandingPage({ language }: { language: Language }) {
-  const [menuOpen, setMenuOpen] = useState(false);
   const copy = content[language];
   useLandingMotion(language);
 
-  const closeMenu = () => setMenuOpen(false);
   const waitlistLink = spaceWaitlistLink(language);
-
-  const primaryLinks = [
-    ["#fitness-id", copy.navFitnessId, copy.fitnessIdLabel],
-    ["#spot", copy.navSpot, copy.spotRole],
-    ["#allfit-space", copy.navSpace, copy.appAudience],
-    ["#allfit-studio", copy.navStudio, copy.studioAudience],
-  ] as const;
 
   return (
     <LazyMotion features={loadMotionFeatures} strict>
@@ -219,85 +190,7 @@ export function LandingPage({ language }: { language: Language }) {
         </AnnouncementBar>
       ) : null}
 
-      {/* The navbar floats over the page: a bar on the page's column. Its dock takes no
-          room, so the hero begins under it. */}
-      <div className="site-nav-dock">
-        <div className="landing-shell">
-          <nav
-            className="site-nav site-grid items-center rounded-2xl bg-void/86 py-3.5 shadow-[0_18px_55px_rgba(3,7,19,.24)] backdrop-blur-xl"
-            aria-label={copy.mainNavigation}
-          >
-            <a href="#home" className="col-span-6 flex min-h-11 items-center lg:col-span-3 lg:row-start-1" aria-label={copy.homeLink}>
-              <BrandLockup surface="dark" className="h-8 w-auto" aria-hidden="true" />
-            </a>
-
-            {/* The links stay centred on the bar; the language switch and, below 1024px, the menu
-                sit at its right end. */}
-            <div className="col-span-6 hidden justify-center gap-6 text-xs font-bold uppercase tracking-[.12em] text-white/64 lg:col-start-4 lg:row-start-1 lg:flex">
-              {primaryLinks.map(([href, label]) => (
-                <a key={href} href={href} className="nav-link inline-flex min-h-11 items-center">{label}</a>
-              ))}
-            </div>
-
-            <div className="col-span-6 ml-auto flex items-center gap-3 lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:gap-4">
-              <div className="hidden min-[400px]:block">
-                <LanguageSwitch language={language} label={copy.selectLanguage} />
-              </div>
-              {/* The bar carries no waitlist action: the announcement right above it and the hero
-                  already do. */}
-              <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
-                <SheetTrigger
-                  render={<IconButton aria-label={copy.openMenu} variant="outline" className="ml-auto sm:ml-0 lg:hidden" />}
-                >
-                  <FoundationIcon name="menu" size="sm" decorative />
-                </SheetTrigger>
-                <SheetContent id="mobile-navigation" side="right" showCloseButton={false} className="site-mobile-sheet lg:hidden">
-                  <SheetHeader className="sr-only">
-                    <SheetTitle>{copy.mainNavigation}</SheetTitle>
-                    <SheetDescription>{copy.menuDescription}</SheetDescription>
-                  </SheetHeader>
-                  <div className="site-mobile-sheet-bar">
-                    <BrandLockup surface="dark" className="h-8 w-auto" aria-hidden="true" />
-                    <div className="ml-auto flex items-center gap-3">
-                      <div className="hidden min-[400px]:block">
-                        <LanguageSwitch language={language} label={copy.selectLanguage} />
-                      </div>
-                      <SheetClose render={<IconButton aria-label={copy.closeMenu} variant="outline" />}>
-                        <FoundationIcon name="close" size="sm" decorative />
-                      </SheetClose>
-                    </div>
-                  </div>
-                  <div className="site-mobile-sheet-content">
-                    <nav className="flex flex-col" aria-label={copy.mobileNavigation}>
-                      {primaryLinks.map(([href, label, audience]) => (
-                        <a key={href} href={href} onClick={closeMenu} className="mobile-nav-link">
-                          <span>{label}</span>
-                          <span className="mobile-nav-audience">{audience}</span>
-                        </a>
-                      ))}
-                    </nav>
-                    <div className="mt-10">
-                      <div className="mb-6 min-[400px]:hidden">
-                        <LanguageSwitch language={language} label={copy.selectLanguage} />
-                      </div>
-                      {waitlistOpen ? (
-                        <>
-                          <p className="mb-4 text-[11px] font-bold uppercase tracking-[.14em] text-white/64">{copy.tagline}</p>
-                          <a {...waitlistLink} onClick={closeMenu} className={cn(buttonVariants({ size: "lg" }), "w-full")}>
-                            {copy.heroAction}
-                            <NewTabHint copy={copy} />
-                            <FoundationIcon name="external" data-icon="inline-end" decorative />
-                          </a>
-                        </>
-                      ) : null}
-                    </div>
-                  </div>
-                </SheetContent>
-              </Sheet>
-            </div>
-          </nav>
-        </div>
-      </div>
+      <SiteNav language={language} />
       </div>
 
       <section id="home" className="hero landing-atmosphere">
@@ -366,57 +259,7 @@ export function LandingPage({ language }: { language: Language }) {
       </div>
       {waitlistOpen ? <WaitlistSection copy={copy} language={language} /> : null}
 
-      {/* The footer closes the page across its whole width; its content keeps the column. */}
-      <footer id="footer" className="home-footer">
-        <div className="landing-shell">
-          <div className="home-footer-main">
-            <div className="home-footer-brand">
-              <BrandLockup surface="dark" className="site-nav-lockup" title="Allfit One" />
-              <p className="home-footer-tagline" lang="en">{copy.tagline}</p>
-            </div>
-
-            <nav className="home-footer-nav" aria-label={copy.footerExplore}>
-              <p className="home-footer-nav-title">{copy.footerExplore}</p>
-              <a className="home-footer-link" href="#fitness-id">{copy.navFitnessId}</a>
-              <a className="home-footer-link" href="#allfit-space">{copy.navSpace}</a>
-              <a className="home-footer-link" href="#allfit-studio">{copy.navStudio}</a>
-              {waitlistOpen ? <a className="home-footer-link" href="#waitlist">{copy.statusLabel}</a> : null}
-            </nav>
-
-            <nav className="home-footer-nav" aria-label={copy.socialNavigation}>
-              <p className="home-footer-nav-title">{copy.footerSocial}</p>
-              <a className="home-footer-link" href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer" aria-label={copy.instagramLabel}>Instagram</a>
-              <a className="home-footer-link" href={siteConfig.social.tiktok} target="_blank" rel="noopener noreferrer" aria-label={copy.tiktokLabel}>TikTok</a>
-              <a className="home-footer-link" href={siteConfig.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label={copy.linkedinLabel}>LinkedIn</a>
-            </nav>
-
-            <nav className="home-footer-nav" aria-label={copy.footerLegal}>
-              <p className="home-footer-nav-title">{copy.footerLegal}</p>
-              {legalDocumentSlugs.map((slug) => (
-                <Link key={slug} className="home-footer-link" href={localizedPath(language, legalPath(slug))}>
-                  {legalChrome[language].names[slug]}
-                </Link>
-              ))}
-            </nav>
-          </div>
-
-          <div className="home-footer-partner">
-            <Image
-              className="home-footer-inception"
-              src="/partners/nvidia-inception-program-logo-white.png"
-              alt={copy.inceptionLogoAlt}
-              width={526}
-              height={181}
-            />
-            <div>
-              <p className="home-footer-partner-copy">{copy.inceptionMember}</p>
-              <p className="home-footer-partner-legal" lang="en">{copy.nvidiaTrademarks}</p>
-            </div>
-          </div>
-
-          <p className="home-footer-meta">© 2026 Allfit One</p>
-        </div>
-      </footer>
+      <SiteFooter language={language} />
     </main>
     </LazyMotion>
   );

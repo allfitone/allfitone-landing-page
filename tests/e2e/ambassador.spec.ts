@@ -1,10 +1,11 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-import { ambassadorContactHref } from "@/lib/ambassadors/contact";
 import { ambassadorPath, visibleAmbassadors } from "@/lib/ambassadors/registry";
-import { languages, type Language } from "@/lib/content";
+import { content, languages, type Language } from "@/lib/content";
 import { localizedPath, siteConfig } from "@/lib/site-config";
+
+import { escapedElements, LAYOUT_WIDTHS } from "./landing-measures";
 
 // Every published profile runs the same checks, so a new ambassador needs no new spec. Unpublished
 // profiles cannot reach this server: production builds refuse them (see ambassador-model.spec.ts).
@@ -42,26 +43,23 @@ for (const profile of published) {
         await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(`${profile.identity.givenName} ${profile.identity.familyName}`);
       });
 
-      test("converts only through email, with a contextual subject per plan", async ({ page }) => {
+      test("is the name, one sentence and the way to their Instagram, with no photo or price", async ({ page }) => {
         await page.goto(path);
 
-        const planRequests = page.locator(".plan-cta");
-        await expect(planRequests).toHaveCount(profile.plans.length);
-        for (const [index, plan] of profile.plans.entries()) {
-          await expect(planRequests.nth(index)).toHaveText(plan.copy[language].cta);
-          await expect(planRequests.nth(index)).toHaveAttribute("href", ambassadorContactHref(profile, plan.copy[language].name));
-        }
-        await expect(page.locator(".ambassador-contact-button")).toHaveAttribute("href", ambassadorContactHref(profile));
+        const hero = page.locator("main > section");
+        await expect(hero).toHaveCount(1);
+        await expect(hero).toContainText(copy.role);
+        await expect(hero).toContainText(copy.lead);
+        await expect(hero.locator("img")).toHaveCount(0);
+        await expect(hero).not.toContainText(/\$|COP/);
 
-        // Outbound links are limited to email, Allfit One's social profiles, and the ambassador's confirmed profiles.
-        const allowed = new Set([...Object.values(siteConfig.social), ...profile.socials.flatMap((social) => social.url ?? [])]);
-        const hrefs = await page.locator("a[href]").evaluateAll((links) => links.map((link) => link.getAttribute("href") ?? ""));
-        for (const href of hrefs) {
-          if (href.startsWith("mailto:")) expect(href.startsWith(`mailto:${siteConfig.email}?subject=`)).toBe(true);
-          else if (/^https?:/.test(href)) expect(allowed.has(href), `unexpected outbound link ${href}`).toBe(true);
-          else expect(href.startsWith(`/${language}`), `unexpected internal link ${href}`).toBe(true);
-        }
-        await expect(page.locator(".ambassador-socials a")).toHaveCount(profile.socials.filter((social) => social.url).length);
+        // One action, named after the network alone: the user name stays in the address.
+        const action = hero.getByRole("link");
+        await expect(action).toHaveCount(1);
+        await expect(action).toHaveAccessibleName(`Instagram ${content[language].opensInNewTab}`);
+        await expect(action).toHaveAttribute("href", `https://www.instagram.com/${profile.instagram}/`);
+        await expect(action).toHaveAttribute("target", "_blank");
+        await expect(action).toHaveAttribute("rel", "noopener noreferrer");
       });
 
       test("switches language on the same profile", async ({ page }) => {
@@ -104,11 +102,13 @@ for (const profile of published) {
         expect(seriousViolations).toEqual([]);
       });
 
-      test("keeps tablet and desktop free of horizontal overflow", async ({ page }) => {
-        for (const width of [768, 1024, 1440]) {
-          await page.setViewportSize({ width, height: 900 });
-          await page.goto(path);
-          expect(await hasNoHorizontalOverflow(page), `overflow at ${width} px`).toBe(true);
+      test("keeps every element in its box at any width", async ({ page }) => {
+        await page.emulateMedia({ reducedMotion: "reduce" });
+        await page.goto(path);
+        await page.evaluate(() => document.fonts.ready);
+        for (const width of LAYOUT_WIDTHS) {
+          await page.setViewportSize({ width, height: 800 });
+          await expect.poll(() => escapedElements(page), { message: `at ${width}px`, timeout: 2_000 }).toEqual([]);
         }
       });
     });
@@ -123,25 +123,6 @@ test("keeps William's URLs and the legacy redirect", async ({ request }) => {
   const legacy = await request.get("/ambassadors/william", { maxRedirects: 0 });
   expect(legacy.status()).toBe(308);
   expect(legacy.headers().location).toMatch(/\/es\/ambassadors\/william$/);
-});
-
-test("renders William's reference plans with the same figures", async ({ page }) => {
-  await page.goto("/es/ambassadors/william");
-  await expect(page.getByRole("heading", { name: "Planes" })).toBeVisible();
-  await expect(page.getByRole("link", { name: /^Pedir el plan de/ })).toHaveCount(3);
-  await expect(page.locator(".plan-price")).toHaveText(["$450.000COP", "$810.000COP", "$1.440.000COP"]);
-  await expect(page.locator(".plan-meta")).toContainText(["Equivale a $150.000 al mes", "Equivale a $135.000 al mes", "Equivale a $120.000 al mes"]);
-  await expect(page.locator(".plan-saving")).toHaveText(["Ahorras 10% frente al plan de 3 meses", "Ahorras 20% frente al plan de 3 meses"]);
-  await expect(page.locator(".plan-featured .plan-name")).toHaveText("6 meses");
-  await expect(page.locator(".plan-cta").first()).toHaveAttribute(
-    "href",
-    "mailto:hello@allfit.one?subject=Allfit%20One%20%C2%B7%20William%20Vergel%20%C2%B7%203%20meses",
-  );
-
-  await page.goto("/en/ambassadors/william");
-  await expect(page.getByRole("heading", { name: "Plans" })).toBeVisible();
-  await expect(page.locator(".plan-price")).toHaveText(["$450,000COP", "$810,000COP", "$1,440,000COP"]);
-  await expect(page.locator(".plan-saving")).toHaveText(["Save 10% compared with the 3-month plan", "Save 20% compared with the 3-month plan"]);
 });
 
 test("answers unknown slugs and the missing ambassador index with a 404", async ({ request }) => {

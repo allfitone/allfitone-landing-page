@@ -20,8 +20,14 @@ export function AnnouncementBar({ children, closeLabel }: { children: ReactNode;
     const page = element?.closest<HTMLElement>("[data-landing]");
     if (!element || !page) return;
 
+    // A link from another page lands on its section before the bar has been measured, with the
+    // section's title behind the navbar. While it is still where the browser left it, land again.
+    const section = window.location.hash ? document.getElementById(window.location.hash.slice(1)) : null;
+    const landed = section && Math.abs(section.getBoundingClientRect().top - parseFloat(getComputedStyle(section).scrollMarginTop)) < 2;
+
     const measure = () => page.style.setProperty("--announcement-height", `${element.offsetHeight}px`);
     measure();
+    if (landed) section.scrollIntoView({ behavior: "instant" });
     const observer = new ResizeObserver(measure);
     observer.observe(element);
     return () => {

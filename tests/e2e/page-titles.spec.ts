@@ -2,10 +2,11 @@ import { expect, test } from "@playwright/test";
 
 import { aiInformationPath } from "@/lib/ai-information";
 import { ambassadorPath, visibleAmbassadors } from "@/lib/ambassadors/registry";
+import { contactPath } from "@/lib/contact";
 import { languages } from "@/lib/content";
 import { legalDocumentSlugs, legalPath } from "@/lib/legal/documents";
 import { foreignTitleSeparator } from "@/lib/page-title";
-import { localizedPath } from "@/lib/site-config";
+import { aboutPath, localizedPath } from "@/lib/site-config";
 
 // Every page title separates its parts with « | », in the tab and when shared. New pages
 // join this list; published ambassadors join it on their own.
@@ -13,6 +14,8 @@ const paths = [
   ...languages.flatMap((language) => [
     localizedPath(language),
     localizedPath(language, aiInformationPath),
+    localizedPath(language, aboutPath),
+    localizedPath(language, contactPath),
     localizedPath(language, legalPath()),
     ...legalDocumentSlugs.map((slug) => localizedPath(language, legalPath(slug))),
   ]),

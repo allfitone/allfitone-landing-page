@@ -29,8 +29,32 @@ export const content = {
     tiktokLabel: "Allfit One en TikTok",
     linkedinLabel: "Allfit One en LinkedIn",
     footerExplore: "Explora",
+    footerCompany: "Empresa",
+    about: "Nosotros",
+    contact: "Contacto",
     footerSocial: "Síguenos",
     footerLegal: "Legal",
+    contactDescription: "Escríbele a Allfit One con el formulario o por WhatsApp.",
+    contactWhatsApp: "Escríbenos por WhatsApp",
+    contactForm: {
+      name: "Nombre",
+      email: "Correo",
+      message: "Mensaje",
+      // The words in brackets are the link to the privacy policy.
+      consent: "Autorizo a Allfit One a tratar mis datos según su [política de privacidad].",
+      submit: "Enviar mensaje",
+      pending: "Enviando",
+      errorName: "Escribe tu nombre.",
+      errorEmail: "Escribe tu correo para poder responderte.",
+      errorEmailShape: "Revisa el correo: necesita la forma nombre@correo.com.",
+      errorMessage: "Escribe tu mensaje.",
+      errorConsent: "Para enviarlo necesitamos tu autorización.",
+      failed: "No pudimos enviar tu mensaje. Inténtalo de nuevo o escríbenos por WhatsApp.",
+      rateLimited: "Hubo demasiados intentos desde esta conexión. Inténtalo de nuevo en una hora o escríbenos por WhatsApp.",
+      sentTitle: "Mensaje enviado",
+      sentBody: "Te responderemos a {email}.",
+      again: "Enviar otro mensaje",
+    },
     heroLead:
       "Cambias de entrenador, de gimnasio o de app y tu historial se queda atrás. Estamos construyendo Allfit One para que se quede contigo: Allfit Space para quien entrena, Allfit Studio para quien acompaña y gestiona.",
     heroAction: "Únete a la lista de Allfit Space",
@@ -150,8 +174,31 @@ export const content = {
     tiktokLabel: "Allfit One on TikTok",
     linkedinLabel: "Allfit One on LinkedIn",
     footerExplore: "Explore",
+    footerCompany: "Company",
+    about: "About us",
+    contact: "Contact",
     footerSocial: "Follow",
     footerLegal: "Legal",
+    contactDescription: "Write to Allfit One with the form or on WhatsApp.",
+    contactWhatsApp: "Message us on WhatsApp",
+    contactForm: {
+      name: "Name",
+      email: "Email",
+      message: "Message",
+      consent: "I authorize Allfit One to process my data under its [privacy policy].",
+      submit: "Send message",
+      pending: "Sending",
+      errorName: "Enter your name.",
+      errorEmail: "Enter your email so we can reply.",
+      errorEmailShape: "Check the email: it needs the form name@email.com.",
+      errorMessage: "Write your message.",
+      errorConsent: "We need your authorization to send it.",
+      failed: "We couldn't send your message. Try again or message us on WhatsApp.",
+      rateLimited: "There were too many attempts from this connection. Try again in an hour or message us on WhatsApp.",
+      sentTitle: "Message sent",
+      sentBody: "We'll reply to {email}.",
+      again: "Send another message",
+    },
     heroLead:
       "You change coach, gym or app, and your history stays behind. We're building Allfit One so it stays with you: Allfit Space for the people who train, Allfit Studio for the people who coach and run the work.",
     heroAction: "Join the Allfit Space waitlist",
@@ -246,33 +293,3 @@ export const content = {
 } as const;
 
 export type LocalizedContent = (typeof content)[Language];
-
-/**
- * Interface copy shared by every ambassador page. Each ambassador's own copy, plans,
- * and photos live in their profile under `src/data/ambassadors/`. `{basePlan}` is
- * filled with the base plan's duration, such as "3 meses" or "3-month".
- */
-export const ambassadorPageContent = {
-  es: {
-    selectLanguage: "Seleccionar idioma",
-    perMonth: "Equivale a {amount} al mes",
-    saving: "Ahorras {percent}% frente al plan de {basePlan}",
-    featuredTag: "Recomendado",
-    contact: "Escríbenos",
-    footerNavTitle: "Allfit One",
-    footerHome: "Inicio",
-    footerSocialTitle: "Síguenos",
-    rights: "© 2026 Allfit One",
-  },
-  en: {
-    selectLanguage: "Select language",
-    perMonth: "That is {amount} a month",
-    saving: "Save {percent}% compared with the {basePlan} plan",
-    featuredTag: "Recommended",
-    contact: "Write to us",
-    footerNavTitle: "Allfit One",
-    footerHome: "Home",
-    footerSocialTitle: "Follow us",
-    rights: "© 2026 Allfit One",
-  },
-} as const;
