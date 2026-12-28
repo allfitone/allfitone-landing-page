@@ -16,3 +16,8 @@ export const waitlistOpen: boolean = true;
 export function spaceWaitlistUrl(language: Language): string {
   return `${productSiteUrl("space", language)}/waitlist`;
 }
+
+/** The Allfit Space waitlist, on space.allfit.one: every waitlist action here opens it, in a new tab. */
+export function spaceWaitlistLink(language: Language) {
+  return { href: spaceWaitlistUrl(language), target: "_blank", rel: "noopener noreferrer" } as const;
+}

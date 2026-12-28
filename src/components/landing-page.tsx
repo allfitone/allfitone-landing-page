@@ -1,7 +1,5 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
 import { useRef, useState } from "react";
 import { LazyMotion } from "motion/react";
 import { BrandLockup, ProductLockup, ProductWordmark } from "@allfitone/react/brand";
@@ -26,13 +24,13 @@ import { stagger, useLandingMotion } from "@/components/landing-motion";
 import { LanguageSwitch } from "@/components/language-switch";
 import { RevealTitle } from "@/components/reveal-title";
 import { useScrollSteps, type ScrollWindow } from "@/components/scroll-steps";
+import { SiteFooter } from "@/components/site-footer";
 import { SpacePhone } from "@/components/space-phone";
 import { SpotSection } from "@/components/spot-section";
 import { HeroLights } from "@/components/hero-lights";
 import { StudioWindow } from "@/components/studio-window";
 import { content, type Language, type LocalizedContent } from "@/lib/content";
-import { legalChrome, legalDocumentSlugs, legalPath } from "@/lib/legal/documents";
-import { localizedPath, productSiteUrl, siteConfig } from "@/lib/site-config";
+import { productSiteUrl } from "@/lib/site-config";
 import { spaceWaitlistUrl, waitlistOpen } from "@/lib/waitlist";
 
 
@@ -366,57 +364,7 @@ export function LandingPage({ language }: { language: Language }) {
       </div>
       {waitlistOpen ? <WaitlistSection copy={copy} language={language} /> : null}
 
-      {/* The footer closes the page across its whole width; its content keeps the column. */}
-      <footer id="footer" className="home-footer">
-        <div className="landing-shell">
-          <div className="home-footer-main">
-            <div className="home-footer-brand">
-              <BrandLockup surface="dark" className="site-nav-lockup" title="Allfit One" />
-              <p className="home-footer-tagline" lang="en">{copy.tagline}</p>
-            </div>
-
-            <nav className="home-footer-nav" aria-label={copy.footerExplore}>
-              <p className="home-footer-nav-title">{copy.footerExplore}</p>
-              <a className="home-footer-link" href="#fitness-id">{copy.navFitnessId}</a>
-              <a className="home-footer-link" href="#allfit-space">{copy.navSpace}</a>
-              <a className="home-footer-link" href="#allfit-studio">{copy.navStudio}</a>
-              {waitlistOpen ? <a className="home-footer-link" href="#waitlist">{copy.statusLabel}</a> : null}
-            </nav>
-
-            <nav className="home-footer-nav" aria-label={copy.socialNavigation}>
-              <p className="home-footer-nav-title">{copy.footerSocial}</p>
-              <a className="home-footer-link" href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer" aria-label={copy.instagramLabel}>Instagram</a>
-              <a className="home-footer-link" href={siteConfig.social.tiktok} target="_blank" rel="noopener noreferrer" aria-label={copy.tiktokLabel}>TikTok</a>
-              <a className="home-footer-link" href={siteConfig.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label={copy.linkedinLabel}>LinkedIn</a>
-            </nav>
-
-            <nav className="home-footer-nav" aria-label={copy.footerLegal}>
-              <p className="home-footer-nav-title">{copy.footerLegal}</p>
-              {legalDocumentSlugs.map((slug) => (
-                <Link key={slug} className="home-footer-link" href={localizedPath(language, legalPath(slug))}>
-                  {legalChrome[language].names[slug]}
-                </Link>
-              ))}
-            </nav>
-          </div>
-
-          <div className="home-footer-partner">
-            <Image
-              className="home-footer-inception"
-              src="/partners/nvidia-inception-program-logo-white.png"
-              alt={copy.inceptionLogoAlt}
-              width={526}
-              height={181}
-            />
-            <div>
-              <p className="home-footer-partner-copy">{copy.inceptionMember}</p>
-              <p className="home-footer-partner-legal" lang="en">{copy.nvidiaTrademarks}</p>
-            </div>
-          </div>
-
-          <p className="home-footer-meta">© 2026 Allfit One</p>
-        </div>
-      </footer>
+      <SiteFooter language={language} />
     </main>
     </LazyMotion>
   );

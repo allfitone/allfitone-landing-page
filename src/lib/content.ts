@@ -253,26 +253,6 @@ export type LocalizedContent = (typeof content)[Language];
  * filled with the base plan's duration, such as "3 meses" or "3-month".
  */
 export const ambassadorPageContent = {
-  es: {
-    selectLanguage: "Seleccionar idioma",
-    perMonth: "Equivale a {amount} al mes",
-    saving: "Ahorras {percent}% frente al plan de {basePlan}",
-    featuredTag: "Recomendado",
-    contact: "Escríbenos",
-    footerNavTitle: "Allfit One",
-    footerHome: "Inicio",
-    footerSocialTitle: "Síguenos",
-    rights: "© 2026 Allfit One",
-  },
-  en: {
-    selectLanguage: "Select language",
-    perMonth: "That is {amount} a month",
-    saving: "Save {percent}% compared with the {basePlan} plan",
-    featuredTag: "Recommended",
-    contact: "Write to us",
-    footerNavTitle: "Allfit One",
-    footerHome: "Home",
-    footerSocialTitle: "Follow us",
-    rights: "© 2026 Allfit One",
-  },
+  es: { contact: "Escríbenos" },
+  en: { contact: "Write to us" },
 } as const;
