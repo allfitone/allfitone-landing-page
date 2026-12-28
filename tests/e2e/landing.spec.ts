@@ -583,6 +583,36 @@ test("the Fitness ID card acts out its controls one after another once it is in 
   await expect(card).toHaveAttribute("data-stage", "grant");
 });
 
+test("Spot speaks in Allfit Space and then in Allfit Studio, and the menu leads to it", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/es");
+  const [space, studio] = [page.locator(".spot-side").nth(0), page.locator(".spot-side").nth(1)];
+
+  // Below the fold it waits: neither sentence has been said.
+  await expect(space).toHaveAttribute("data-state", "rest");
+  await expect(studio).toHaveAttribute("data-state", "rest");
+
+  await page.getByRole("navigation", { name: "Navegación principal" }).getByRole("link", { name: "Spot", exact: true }).click();
+  await expect(page).toHaveURL(/#spot$/);
+  await expect(space).toHaveAttribute("data-state", "speaking");
+  await expect(studio).toHaveAttribute("data-state", "speaking");
+  await expect(space.locator(".spot-sentence")).toHaveText("Te faltan 78\u00a0g de proteína. Te armo la cena.");
+  for (const side of [space, studio]) await expect(side.locator(".spot-word").last()).toHaveCSS("opacity", "1");
+});
+
+test("Spot finishes what it is saying for a reader who scrolls past", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/es");
+  const panel = page.locator(".spot-panel");
+  await panel.evaluate((element) => {
+    window.scrollTo({ top: element.getBoundingClientRect().top + window.scrollY - 200, behavior: "instant" });
+  });
+  await expect(page.locator(".spot-side").first()).toHaveAttribute("data-state", "thinking");
+  await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+  await expect(panel).not.toBeInViewport();
+  await expect(page.locator(".spot-side[data-state='speaking']")).toHaveCount(2);
+});
+
 test("on a phone the Fitness ID card names the control it acts out, with the later ones still below the fold", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/es");
@@ -730,7 +760,7 @@ test("the hero FITNESS fills once the reader starts to scroll, whole to its last
   await expect.poll(async () => (await heroFitnessLevel(page)).covered).toBe(0);
 });
 
-test("reduced motion keeps the hero, the ledger, the Fitness ID card, the Allfit Space phone and the Allfit Studio window at rest", async ({ page }) => {
+test("reduced motion keeps the hero, the ledger, the Fitness ID card, Spot, the Allfit Space phone and the Allfit Studio window at rest", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/es");
@@ -749,6 +779,10 @@ test("reduced motion keeps the hero, the ledger, the Fitness ID card, the Allfit
   await expect(card).toHaveAttribute("data-stage", "rest");
   await expect(card.locator("[data-on='true']")).toHaveCount(0);
   expect(await card.evaluate((element) => getComputedStyle(element).transform)).toBe("none");
+
+  // Spot's rest is the whole panel: both sentences said.
+  await expect(page.locator(".spot-side[data-state='speaking']")).toHaveCount(2);
+  await expect(page.locator(".spot-word").first()).toHaveCSS("opacity", "1");
 
   await placeSpacePhone(page, 0.12);
   await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 200))));

@@ -27,6 +27,7 @@ import { LanguageSwitch } from "@/components/language-switch";
 import { RevealTitle } from "@/components/reveal-title";
 import { useScrollSteps, type ScrollWindow } from "@/components/scroll-steps";
 import { SpacePhone } from "@/components/space-phone";
+import { SpotSection } from "@/components/spot-section";
 import { HeroLights } from "@/components/hero-lights";
 import { StudioWindow } from "@/components/studio-window";
 import { content, type Language, type LocalizedContent } from "@/lib/content";
@@ -194,6 +195,7 @@ export function LandingPage({ language }: { language: Language }) {
 
   const primaryLinks = [
     ["#fitness-id", copy.navFitnessId, copy.fitnessIdLabel],
+    ["#spot", copy.navSpot, copy.spotRole],
     ["#allfit-space", copy.navSpace, copy.appAudience],
     ["#allfit-studio", copy.navStudio, copy.studioAudience],
   ] as const;
@@ -356,6 +358,8 @@ export function LandingPage({ language }: { language: Language }) {
 
       <ProblemSection copy={copy} />
       <FitnessIdSection copy={copy} />
+
+      <SpotSection copy={copy} />
       <div className="landing-shell landing-section product-sections">
         <SpaceSection copy={copy} language={language} />
         <StudioSection copy={copy} language={language} />

@@ -12,6 +12,7 @@ export const ogLocales: Record<Language, string> = { es: "es_CO", en: "en_US" };
 export const content = {
   es: {
     navFitnessId: "Fitness ID",
+    navSpot: "Spot",
     navSpace: "Allfit Space",
     navStudio: "Allfit Studio",
     navAction: "Únete a la lista",
@@ -95,6 +96,16 @@ export const content = {
       ["Tú te lo llevas", "Si la relación termina, el historial sigue siendo tuyo."],
     ],
 
+    // Spot, the assistant of both products, in the words of its own identity sheet.
+    spotTitle: "Siempre está. Solo interviene cuando hace falta.",
+    spotCopy:
+      "En el gimnasio, el spotter no levanta la barra por ti: te cuida mientras la levantas tú. Spot hace lo mismo con tu entreno, tu comida y tu progreso.",
+    spotRole: "El asistente de Allfit One",
+    // In order: what it says in Allfit Space and what it says in Allfit Studio.
+    spotSides: [
+      { audience: "A quien entrena", sentence: "Te faltan 78\u00a0g de proteína. Te armo la cena." },
+      { audience: "A quien lo guía", sentence: "Ana lleva tres semanas en 80\u00a0kg de press banca. Baja a 75\u00a0kg y vuelve a subir." },
+    ],
     appSectionLabel: "Allfit Space",
     appSectionTitle: "Sigue entrenando desde donde lo dejaste.",
     appSectionCopy:
@@ -122,6 +133,7 @@ export const content = {
   },
   en: {
     navFitnessId: "Fitness ID",
+    navSpot: "Spot",
     navSpace: "Allfit Space",
     navStudio: "Allfit Studio",
     navAction: "Join the list",
@@ -198,6 +210,15 @@ export const content = {
       ["You keep it", "If the relationship ends, the history is still yours."],
     ],
 
+    spotTitle: "Always there. Steps in only when it's needed.",
+    spotCopy:
+      "At the gym, a spotter doesn't lift the bar for you: they look after you while you lift it. Spot does the same with your training, your food and your progress.",
+    spotRole: "The assistant of Allfit One",
+    // In order: what it says in Allfit Space and what it says in Allfit Studio.
+    spotSides: [
+      { audience: "To the person who trains", sentence: "You're 78\u00a0g short on protein. I'll put dinner together." },
+      { audience: "To the person who guides them", sentence: "Ana has been at 80\u00a0kg on the bench press for three weeks. Drop to 75\u00a0kg and build back up." },
+    ],
     appSectionLabel: "Allfit Space",
     appSectionTitle: "Keep training from where you left off.",
     appSectionCopy:
