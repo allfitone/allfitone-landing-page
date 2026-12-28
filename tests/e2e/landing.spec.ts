@@ -5,6 +5,8 @@ import { expect, test } from "@playwright/test";
 
 import { waitlistOpen } from "@/lib/waitlist";
 
+import { crowdedTitles, escapedElements, LAYOUT_WIDTHS } from "./landing-measures";
+
 const waitlistClosed = "The waitlist is closed (waitlistOpen in src/lib/waitlist.ts).";
 
 test("redirects the root to Spanish and switches language through the URL", async ({ page, request }) => {
@@ -792,4 +794,36 @@ test("reduced motion keeps the hero, the ledger, the Fitness ID card, Spot, the 
   await placeStudioWindow(page, 0.1);
   await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 300))));
   expect(await studioPageOffset(page, "desktop")).toBe(0);
+});
+
+for (const language of ["es", "en"]) {
+  test(`every element of the ${language} homepage stays in its box at any width`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(`/${language}`);
+    await page.evaluate(() => document.fonts.ready);
+    expect(await crowdedTitles(page)).toEqual([]);
+
+    for (const width of LAYOUT_WIDTHS) {
+      await page.setViewportSize({ width, height: 800 });
+      await expect.poll(() => escapedElements(page), { message: `at ${width}px`, timeout: 2_000 }).toEqual([]);
+    }
+  });
+}
+
+test("the closing waitlist action keeps one line on every phone", async ({ page }) => {
+  test.skip(!waitlistOpen, waitlistClosed);
+  for (const language of ["es", "en"]) {
+    await page.goto(`/${language}`);
+    for (const width of [320, 344, 360, 375, 390, 412, 430]) {
+      await page.setViewportSize({ width, height: 800 });
+      const lines = await page.locator(".waitlist-action").evaluate((action) => {
+        const range = document.createRange();
+        const text = [...action.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim());
+        if (!text) throw new Error("the action has no text of its own");
+        range.selectNodeContents(text);
+        return range.getClientRects().length;
+      });
+      expect(lines, `${language} at ${width}px`).toBe(1);
+    }
+  }
 });
