@@ -866,6 +866,12 @@
   .fid-card { padding-inline: 16px; }
   .fid-card-head { gap: var(--afo-space-2); }
   .fid-card-foot { margin-inline: -16px; padding-inline: 16px; }
+  /* The ledger's word is one piece, and «NOTHING» is longer than «NADA». */
+  .ledger-keep, .ledger-lose { padding-inline: 28px; }
+  .ledger-keep-value { font-size: 23vw; }
+  /* The closing action keeps its one line. */
+  .waitlist-card { padding-inline: 12px; }
+  .landing-action.waitlist-action { gap: 8px; padding-inline: 16px; font-size: .875rem; }
 }
 
 @media (min-width: 400px) {
