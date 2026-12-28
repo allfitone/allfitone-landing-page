@@ -398,11 +398,11 @@ export function LandingPage({ language }: { language: Language }) {
 
           <div className="home-footer-partner">
             <Image
-              className="home-footer-badge"
-              src="/partners/nvidia-inception-program-badge.svg"
-              alt={copy.inceptionBadgeAlt}
-              width={500}
-              height={216}
+              className="home-footer-inception"
+              src="/partners/nvidia-inception-program-logo-white.png"
+              alt={copy.inceptionLogoAlt}
+              width={526}
+              height={181}
             />
             <div>
               <p className="home-footer-partner-copy">{copy.inceptionMember}</p>

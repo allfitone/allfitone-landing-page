@@ -115,7 +115,7 @@ export const content = {
     waitlistOffer: "Las primeras 100 personas que confirmen su correo serán sus Founding Members.",
     tagline: "All the fitness in one place.",
     inceptionMember: "Allfit One es miembro de NVIDIA Inception.",
-    inceptionBadgeAlt: "Insignia del NVIDIA Inception Program",
+    inceptionLogoAlt: "Logo del NVIDIA Inception Program",
     // NVIDIA requires its trademark attribution verbatim, so it stays in English in both languages.
     nvidiaTrademarks:
       "© 2026 NVIDIA, the NVIDIA logo, and NVIDIA Inception are trademarks and/or registered trademarks of NVIDIA Corporation in the U.S. and other countries.",
@@ -217,7 +217,7 @@ export const content = {
     waitlistOffer: "The first 100 people to confirm their email become its Founding Members.",
     tagline: "All the fitness in one place.",
     inceptionMember: "Allfit One is a member of NVIDIA Inception.",
-    inceptionBadgeAlt: "NVIDIA Inception Program badge",
+    inceptionLogoAlt: "NVIDIA Inception Program logo",
     // NVIDIA requires its trademark attribution verbatim, so it stays in English in both languages.
     nvidiaTrademarks:
       "© 2026 NVIDIA, the NVIDIA logo, and NVIDIA Inception are trademarks and/or registered trademarks of NVIDIA Corporation in the U.S. and other countries.",
