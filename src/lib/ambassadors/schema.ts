@@ -14,41 +14,21 @@ export const ambassadorLanguages = Object.keys(languageKeys) as Language[];
 export const ambassadorStatuses = ["draft", "review", "published"] as const;
 export type AmbassadorStatus = (typeof ambassadorStatuses)[number];
 
-/** The steps of the method sit side by side on the desktop card, which holds up to four. */
-export const ambassadorLimits = { methodSteps: 4 } as const;
-
 export type Localized<T> = Record<Language, T>;
-
-export type AmbassadorSocial = {
-  platform: string;
-  handle: string;
-  /** Profiles without a URL stay hidden until the link is confirmed. */
-  url?: string;
-};
-
-export type AmbassadorMethodStep = {
-  title: string;
-  body: string;
-};
 
 export type AmbassadorCopy = {
   metaTitle: string;
   metaDescription: string;
   role: string;
   lead: string;
-  statement: string;
-  aboutBody: string[];
-  methodTitle: string;
-  method: AmbassadorMethodStep[];
-  contactTitle: string;
-  contactBody: string;
 };
 
 export type AmbassadorProfile = {
   slug: string;
   status: AmbassadorStatus;
   identity: { givenName: string; familyName: string };
-  socials: AmbassadorSocial[];
+  /** Instagram user name, without the @: the page's one action opens that profile. */
+  instagram: string;
   content: Localized<AmbassadorCopy>;
 };
 
@@ -62,6 +42,7 @@ export type AmbassadorValidation = {
 };
 
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const instagramPattern = /^[a-z0-9._]{1,30}$/;
 
 type Issues = Pick<AmbassadorValidation, "errors" | "pending">;
 type Shape = { required: readonly string[]; optional?: readonly string[] };
@@ -96,20 +77,6 @@ function readText(value: unknown, path: string, issues: Issues, required = true)
   return value;
 }
 
-function readList<T>(value: unknown, path: string, issues: Issues, read: (item: unknown, itemPath: string) => T): T[] {
-  if (!Array.isArray(value)) {
-    issues.errors.push(`${path}: expected a list`);
-    return [];
-  }
-  return value.map((item, index) => read(item, `${path}[${index}]`));
-}
-
-function readTextList(value: unknown, path: string, issues: Issues, { min = 0 } = {}): string[] {
-  const items = readList(value, path, issues, (item, itemPath) => readText(item, itemPath, issues));
-  if (Array.isArray(value) && items.length < min) issues.pending.push(path);
-  return items;
-}
-
 function readLocalized<T>(value: unknown, path: string, issues: Issues, read: (item: unknown, itemPath: string) => T): Localized<T> | null {
   const record = readRecord(value, path, { required: ambassadorLanguages }, issues);
   if (!record) return null;
@@ -117,58 +84,8 @@ function readLocalized<T>(value: unknown, path: string, issues: Issues, read: (i
   return Object.fromEntries(entries) as Localized<T>;
 }
 
-/** Every language must describe the same structure, item for item. */
-function checkParity<T>(localized: Localized<T>, select: (value: T) => unknown[], path: string, issues: Issues) {
-  const [first, ...rest] = ambassadorLanguages;
-  const expected = select(localized[first]).length;
-  for (const language of rest) {
-    const actual = select(localized[language]).length;
-    if (actual !== expected) issues.errors.push(`${path}: ${first} has ${expected} items and ${language} has ${actual}`);
-  }
-}
-
-function readSocial(value: unknown, path: string, issues: Issues): AmbassadorSocial | null {
-  const record = readRecord(value, path, { required: ["platform", "handle"], optional: ["url"] }, issues);
-  if (!record) return null;
-  const social: AmbassadorSocial = {
-    platform: readText(record.platform, `${path}.platform`, issues),
-    handle: readText(record.handle, `${path}.handle`, issues, false),
-  };
-  const url = record.url === undefined ? "" : readText(record.url, `${path}.url`, issues, false);
-  if (url) {
-    if (!URL.canParse(url) || new URL(url).protocol !== "https:") issues.errors.push(`${path}.url: expected an https:// address`);
-    social.url = url;
-  }
-  return social;
-}
-
 function readCopy(value: unknown, path: string, issues: Issues): AmbassadorCopy {
-  const fields =
-    readRecord(
-      value,
-      path,
-      {
-        required: [
-          "metaTitle",
-          "metaDescription",
-          "role",
-          "lead",
-          "statement",
-          "aboutBody",
-          "methodTitle",
-          "method",
-          "contactTitle",
-          "contactBody",
-        ],
-      },
-      issues,
-    ) ?? {};
-
-  const method = readList(fields.method, `${path}.method`, issues, (item, itemPath) => {
-    const step = readRecord(item, itemPath, { required: ["title", "body"] }, issues) ?? {};
-    return { title: readText(step.title, `${itemPath}.title`, issues), body: readText(step.body, `${itemPath}.body`, issues) };
-  });
-  if (method.length > ambassadorLimits.methodSteps) issues.errors.push(`${path}.method: at most ${ambassadorLimits.methodSteps} steps`);
+  const fields = readRecord(value, path, { required: ["metaTitle", "metaDescription", "role", "lead"] }, issues) ?? {};
 
   const metaTitle = readText(fields.metaTitle, `${path}.metaTitle`, issues);
   if (foreignTitleSeparator.test(metaTitle)) {
@@ -180,12 +97,6 @@ function readCopy(value: unknown, path: string, issues: Issues): AmbassadorCopy 
     metaDescription: readText(fields.metaDescription, `${path}.metaDescription`, issues),
     role: readText(fields.role, `${path}.role`, issues),
     lead: readText(fields.lead, `${path}.lead`, issues),
-    statement: readText(fields.statement, `${path}.statement`, issues),
-    aboutBody: readTextList(fields.aboutBody, `${path}.aboutBody`, issues, { min: 1 }),
-    methodTitle: readText(fields.methodTitle, `${path}.methodTitle`, issues, method.length > 0),
-    method,
-    contactTitle: readText(fields.contactTitle, `${path}.contactTitle`, issues),
-    contactBody: readText(fields.contactBody, `${path}.contactBody`, issues),
   };
 }
 
@@ -195,7 +106,7 @@ export function validateAmbassadorProfile(input: unknown): AmbassadorValidation 
   const record = readRecord(
     input,
     "profile",
-    { required: ["slug", "status", "identity", "socials", "content"] },
+    { required: ["slug", "status", "identity", "instagram", "content"] },
     issues,
   );
   if (!record) return { profile: null, ...issues };
@@ -213,15 +124,12 @@ export function validateAmbassadorProfile(input: unknown): AmbassadorValidation 
   };
   if (!identity.givenName.trim() || !identity.familyName.trim()) issues.errors.push("identity: both names are required");
 
-  const socials = readList(record.socials, "socials", issues, (item, path) => readSocial(item, path, issues));
+  const instagram = readText(record.instagram, "instagram", issues, false);
+  if (!instagramPattern.test(instagram)) issues.errors.push("instagram: expected the user name alone, such as will.vergel");
 
   const content = readLocalized(record.content, "content", issues, (item, path) => readCopy(item, path, issues));
-  if (content) {
-    checkParity(content, (copy) => copy.aboutBody, "content.*.aboutBody", issues);
-    checkParity(content, (copy) => copy.method, "content.*.method", issues);
-  }
 
-  if (issues.errors.length > 0 || !content || socials.some((social) => !social)) {
+  if (issues.errors.length > 0 || !content) {
     return { profile: null, ...issues };
   }
 
@@ -229,7 +137,7 @@ export function validateAmbassadorProfile(input: unknown): AmbassadorValidation 
     slug,
     status,
     identity,
-    socials: socials as AmbassadorSocial[],
+    instagram,
     content,
   };
   return { profile, ...issues };

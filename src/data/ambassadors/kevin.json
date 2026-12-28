@@ -5,47 +5,19 @@
     "givenName": "Kevin",
     "familyName": "Velásquez"
   },
-  "socials": [
-    {
-      "platform": "Instagram",
-      "handle": "@kevin.velasquezr",
-      "url": "https://www.instagram.com/kevin.velasquezr/"
-    },
-    {
-      "platform": "TikTok",
-      "handle": "@kevin.velasquezr"
-    }
-  ],
+  "instagram": "kevin.velasquezr",
   "content": {
     "es": {
       "metaTitle": "Kevin Velásquez | Embajador de Allfit One",
       "metaDescription": "Conoce a Kevin Velásquez y su propuesta de acompañamiento online para entrenar con más claridad y constancia.",
       "role": "Embajador de Allfit One",
-      "lead": "Entrenador online. Trabaja uno a uno con quienes quieren ganar músculo o definir, con un plan que se ajusta a medida que avanzan.",
-      "statement": "Ganar músculo o definir empieza por un plan hecho para ti.",
-      "aboutBody": [
-        "Por eso la asesoría arranca por tu objetivo: si quieres ganar masa muscular o definir, cuántos días puedes entrenar y con qué cuentas en el gimnasio. Con eso, Kevin escribe tu programa y lo ajusta a medida que avanzas.",
-        "Todo es en línea y uno a uno: recibes tu plan, Kevin revisa tu técnica por video y responde tus dudas por chat, para que cada semana sepas qué hacer y por qué."
-      ],
-      "methodTitle": "",
-      "method": [],
-      "contactTitle": "Entrena con Kevin",
-      "contactBody": "Cuéntanos qué quieres lograr. Escríbenos y revisemos qué opción de acompañamiento puede ajustarse mejor a tus objetivos."
+      "lead": "Entrenador online. Trabaja uno a uno con quienes quieren ganar músculo o definir, con un plan que se ajusta a medida que avanzan."
     },
     "en": {
       "metaTitle": "Kevin Velásquez | Allfit One ambassador",
       "metaDescription": "Meet Kevin Velásquez and his online coaching approach to training with more clarity and consistency.",
       "role": "Allfit One ambassador",
-      "lead": "Online coach. He works one-on-one with people who want to build muscle or get lean, on a plan that adjusts as they progress.",
-      "statement": "Building muscle or getting lean starts with a plan made for you.",
-      "aboutBody": [
-        "That is why the coaching starts with your goal: whether you want to build muscle or get lean, how many days you can train, and what you have at the gym. From there, Kevin writes your program and adjusts it as you progress.",
-        "Everything happens online and one-on-one: you get your plan, Kevin reviews your technique by video and answers your questions by chat, so every week you know what to do and why."
-      ],
-      "methodTitle": "",
-      "method": [],
-      "contactTitle": "Train with Kevin",
-      "contactBody": "Tell us what you want to achieve. Get in touch and explore which coaching option may be the best fit for your goals."
+      "lead": "Online coach. He works one-on-one with people who want to build muscle or get lean, on a plan that adjusts as they progress."
     }
   }
 }

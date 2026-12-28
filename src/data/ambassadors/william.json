@@ -5,72 +5,19 @@
     "givenName": "William",
     "familyName": "Vergel"
   },
-  "socials": [
-    {
-      "platform": "Instagram",
-      "handle": "@pendiente"
-    },
-    {
-      "platform": "TikTok",
-      "handle": "@pendiente"
-    }
-  ],
+  "instagram": "will.vergel",
   "content": {
     "es": {
       "metaTitle": "William Vergel | Embajador de Allfit One",
       "metaDescription": "William Vergel, embajador de Allfit One: quién es y cómo trabaja.",
       "role": "Embajador de Allfit One",
-      "lead": "Entrenador de fuerza e híbrido. Trabaja con gente que quiere rendir sin poner su vida en pausa.",
-      "statement": "Un plan solo sirve si cabe en la semana que ya tienes.",
-      "aboutBody": [
-        "Por eso empieza siempre por ahí: cuántos días puedes entrenar, a qué hora, y con qué te vas a encontrar cuando llegues al gimnasio. El programa se escribe después.",
-        "Es entrenador personal certificado y lleva seis años acompañando a otras personas: atletas híbridos, gente que compite y gente que vuelve al gimnasio después de años parada."
-      ],
-      "methodTitle": "Cómo trabaja",
-      "method": [
-        {
-          "title": "Mira tu semana",
-          "body": "Antes de escribir nada, cuenta lo que tienes: cuántos días, a qué hora y con qué equipo."
-        },
-        {
-          "title": "Escribe el plan",
-          "body": "Un programa con progresión real, hecho para esos días y no para una semana ideal."
-        },
-        {
-          "title": "Ajusta cada mes",
-          "body": "Revisa cómo responde tu cuerpo y corrige el rumbo antes de que el plan deje de servir."
-        }
-      ],
-      "contactTitle": "Entrena con William",
-      "contactBody": "¿Quieres entrenar con él o proponerle algo? Escríbenos y te ponemos en contacto."
+      "lead": "Entrenador de fuerza e híbrido. Trabaja con gente que quiere rendir sin poner su vida en pausa."
     },
     "en": {
       "metaTitle": "William Vergel | Allfit One ambassador",
       "metaDescription": "William Vergel, Allfit One ambassador: who he is and how he works.",
       "role": "Allfit One ambassador",
-      "lead": "Strength and hybrid coach. He works with people who want to perform without putting life on hold.",
-      "statement": "A plan only works if it fits the week you already have.",
-      "aboutBody": [
-        "So that is where he starts: how many days you can train, at what time, and what you will run into when you get to the gym. The program is written after that.",
-        "He is a certified personal trainer and has coached others for six years: hybrid athletes, people who compete, and people returning to the gym after years away."
-      ],
-      "methodTitle": "How he works",
-      "method": [
-        {
-          "title": "Look at your week",
-          "body": "Before writing anything, count what you have: how many days, at what time, and with what equipment."
-        },
-        {
-          "title": "Write the plan",
-          "body": "A program with real progression, built for those days rather than for an ideal week."
-        },
-        {
-          "title": "Adjust every month",
-          "body": "Check how your body responds and correct course before the plan stops working."
-        }
-      ],
-      "contactTitle": "Train with William",
-      "contactBody": "Want to train with him, or bring him an idea? Write to us and we will connect you."
+      "lead": "Strength and hybrid coach. He works with people who want to perform without putting life on hold."
     }
   }
 }

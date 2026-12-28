@@ -5,77 +5,19 @@
     "givenName": "Marco Santiago",
     "familyName": "Alfonso"
   },
-  "socials": [
-    {
-      "platform": "Instagram",
-      "handle": "@marcobodybuilder_",
-      "url": "https://instagram.com/marcobodybuilder_"
-    }
-  ],
+  "instagram": "marcobodybuilder_",
   "content": {
     "es": {
       "metaTitle": "Marco Santiago Alfonso | Embajador de Allfit One",
       "metaDescription": "Marco Santiago Alfonso, embajador de Allfit One: entrenamiento personalizado y nutrición deportiva con el Método MBT.",
       "role": "Embajador de Allfit One",
-      "lead": "Entrena con una estrategia diseñada para ti. Un proceso personalizado que combina dirección, seguimiento y hábitos sostenibles para avanzar con propósito.",
-      "statement": "Tu entrenamiento debe adaptarse a tu vida, no al revés.",
-      "aboutBody": [
-        "Marco Santiago Alfonso desarrolla procesos de entrenamiento personalizados que consideran los objetivos, la experiencia y el contexto de cada persona. Su enfoque integra planificación del ejercicio, orientación en nutrición deportiva y seguimiento para ajustar el proceso a medida que se avanza.",
-        "A través de su Método MBT, organiza el acompañamiento en evaluación, planificación individual, seguimiento y construcción de hábitos sostenibles. El propósito es hacer más claro el camino y facilitar la constancia, sin recurrir a soluciones genéricas."
-      ],
-      "methodTitle": "Método MBT: un proceso construido alrededor de ti",
-      "method": [
-        {
-          "title": "Evaluación inicial",
-          "body": "Entender tus objetivos, experiencia y disponibilidad antes de diseñar el plan."
-        },
-        {
-          "title": "Programa personalizado",
-          "body": "Definir entrenamiento y estrategia de nutrición deportiva según tus necesidades."
-        },
-        {
-          "title": "Seguimiento estratégico",
-          "body": "Evaluar la evolución y ajustar el programa cuando sea necesario."
-        },
-        {
-          "title": "Resultados sostenibles",
-          "body": "Desarrollar rutinas y hábitos que puedas mantener con el tiempo."
-        }
-      ],
-      "contactTitle": "Entrena con Marco",
-      "contactBody": "Cuéntanos qué quieres conseguir. Escríbenos y revisemos qué alternativa de acompañamiento puede ajustarse mejor a tus objetivos."
+      "lead": "Entrena con una estrategia diseñada para ti. Un proceso personalizado que combina dirección, seguimiento y hábitos sostenibles para avanzar con propósito."
     },
     "en": {
       "metaTitle": "Marco Santiago Alfonso | Allfit One ambassador",
       "metaDescription": "Marco Santiago Alfonso, Allfit One ambassador: personal training and sports nutrition through the MBT Method.",
       "role": "Allfit One ambassador",
-      "lead": "Train with a strategy built around you. A personalized process combining direction, consistent follow-up, and sustainable habits to help you move forward with purpose.",
-      "statement": "Your training should fit your life, not the other way around.",
-      "aboutBody": [
-        "Marco Santiago Alfonso develops personalized training programs grounded in each person's goals, experience, and circumstances. His approach brings together exercise planning, sports nutrition guidance, and ongoing follow-up so the program can evolve with the individual.",
-        "Through his MBT Method, coaching follows four stages: assessment, individual planning, progress monitoring, and sustainable habit building. The aim is to make the path forward clearer and help consistency become more manageable, without one-size-fits-all solutions."
-      ],
-      "methodTitle": "The MBT Method: a process built around you",
-      "method": [
-        {
-          "title": "Initial assessment",
-          "body": "Understand your goals, experience, and availability before building a plan."
-        },
-        {
-          "title": "Personalized program",
-          "body": "Shape training and sports nutrition strategies around your needs."
-        },
-        {
-          "title": "Strategic follow-up",
-          "body": "Review progress and adapt the program when appropriate."
-        },
-        {
-          "title": "Sustainable progress",
-          "body": "Build routines and habits that can last."
-        }
-      ],
-      "contactTitle": "Train with Marco",
-      "contactBody": "Tell us what you want to achieve. Get in touch so we can explore which coaching option may be right for your goals."
+      "lead": "Train with a strategy built around you. A personalized process combining direction, consistent follow-up, and sustainable habits to help you move forward with purpose."
     }
   }
 }

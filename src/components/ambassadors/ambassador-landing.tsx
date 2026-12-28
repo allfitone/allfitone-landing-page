@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { BrandLockup } from "@allfitone/react/brand";
 
-import { AmbassadorAbout } from "@/components/ambassadors/ambassador-about";
-import { AmbassadorContact } from "@/components/ambassadors/ambassador-contact";
 import { AmbassadorHero } from "@/components/ambassadors/ambassador-hero";
 import { LandingFrame } from "@/components/landing-frame";
 import { LanguageSwitch } from "@/components/language-switch";
@@ -13,8 +11,7 @@ import { localizedPath, siteConfig } from "@/lib/site-config";
 
 /**
  * The one template every ambassador page renders, built from the homepage's own pieces: the
- * floating bar, the hero's ground, the light and the dark card, the cyan close and the footer.
- * Profiles supply data only; a section without content is left out instead of rendering empty.
+ * floating bar, the hero and the footer. Profiles supply data only.
  */
 export function AmbassadorLanding({ profile, language }: { profile: AmbassadorProfile; language: Language }) {
   const home = localizedPath(language);
@@ -35,8 +32,6 @@ export function AmbassadorLanding({ profile, language }: { profile: AmbassadorPr
       </header>
 
       <AmbassadorHero profile={profile} language={language} />
-      <AmbassadorAbout profile={profile} language={language} />
-      <AmbassadorContact profile={profile} language={language} />
       <SiteFooter language={language} home={home} />
     </LandingFrame>
   );
