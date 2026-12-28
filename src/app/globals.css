@@ -874,6 +874,10 @@
   .landing-action.waitlist-action { gap: 8px; padding-inline: 16px; font-size: .875rem; }
 }
 
+@media (max-width: 339px) {
+  .landing-action.waitlist-action { padding-inline: 14px; font-size: .8125rem; }
+}
+
 @media (min-width: 400px) {
   .mobile-nav-audience { display: block; }
 }
