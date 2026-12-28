@@ -64,6 +64,9 @@ export function localizedPath(language: Language, path = "") {
   return `/${language}${path}`;
 }
 
+/** The company page, in both languages. */
+export const aboutPath = "/about";
+
 /** hreflang alternates for a page, with the language-negotiating root as x-default for the homepage. */
 export function languageAlternates(path = "") {
   return {
