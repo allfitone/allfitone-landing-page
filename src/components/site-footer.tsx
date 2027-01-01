@@ -73,7 +73,7 @@ export function SiteFooter({ language, home = "" }: { language: Language; home?:
           </div>
         </div>
 
-        <p className="home-footer-meta">© 2026 Allfit One</p>
+        <p className="home-footer-meta">© 2027 Allfit One</p>
       </div>
     </footer>
   );
